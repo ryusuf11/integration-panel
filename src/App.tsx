@@ -1,7 +1,5 @@
 import { useState } from 'react';
 
-import { T } from '@/lib/tokens';
-
 import { fetchSync, type SimulateMode } from '@/api/sync';
 import { Toast } from '@/components/Toast';
 import { DetailDrawer } from '@/features/detail/DetailDrawer';
@@ -19,6 +17,7 @@ import {
   type ReadonlyEvent,
   type ReviewItem,
 } from '@/lib/mockData';
+import { T } from '@/lib/tokens';
 
 type AppView = 'dashboard' | 'audit' | 'review' | 'review-readonly';
 

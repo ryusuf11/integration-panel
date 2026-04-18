@@ -5,6 +5,7 @@ import { StatusPill } from '@/components/StatusPill';
 import type { HistoryEvent,Integration } from '@/lib/mockData';
 import { READONLY_EVENTS } from '@/lib/mockData';
 import { T } from '@/lib/tokens';
+
 import { DemoModePills } from './DemoModePills';
 import type { SyncError } from './SyncErrorCallout';
 import { SyncErrorCallout } from './SyncErrorCallout';
