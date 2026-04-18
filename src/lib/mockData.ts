@@ -1,13 +1,21 @@
-import {
-  IntegrationStatus,
-  Integration,
-  HistoryEvent,
-  ReviewItemType,
-  Resolution,
-  ReviewItem,
+import type {
   AuditEvent,
+  HistoryEvent,
+  Integration,
   ReadonlyEvent,
+  ReviewItem,
   SyncApiData
+} from '@/api/types';
+
+export type {
+  AuditEvent,
+  HistoryEvent,
+  Integration,
+  IntegrationStatus,
+  ReadonlyEvent,
+  ReviewItem,
+  SyncApiData,
+  Resolution,
 } from '@/api/types';
 
 export const INTEGRATIONS_V2: Integration[] = [

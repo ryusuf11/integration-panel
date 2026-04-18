@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { fetchSync, type SimulateMode } from '@/api/sync';
+import { fetchSync, getConflicts, getHistory, getIntegrations, type SimulateMode } from '@/api/sync';
+import { MiniSpinner } from '@/components/MiniSpinner';
 import { Toast } from '@/components/Toast';
 import { DetailDrawer } from '@/features/detail/DetailDrawer';
 import type { SyncError } from '@/features/detail/SyncErrorCallout';
@@ -9,10 +10,8 @@ import { IntegrationsList } from '@/features/integrations/IntegrationsList';
 import { SyncReview } from '@/features/review/SyncReview';
 import {
   buildReviewItems,
-  CONFLICTS_V2,
-  HISTORY_V2,
+  type HistoryEvent,
   type Integration,
-  INTEGRATIONS_V2,
   READONLY_EVENTS,
   type ReadonlyEvent,
   type ReviewItem,
@@ -77,7 +76,9 @@ function AppNav({ onDashboard, onAudit, activeView }: { onDashboard: () => void;
 }
 
 export default function App() {
-  const [integrations, setIntegrations] = useState<Integration[]>(INTEGRATIONS_V2);
+  const [integrations, setIntegrations] = useState<Integration[]>([]);
+  const [history, setHistory] = useState<HistoryEvent[]>([]);
+  const [loading, setLoading] = useState(true);
   const [view, setView] = useState<AppView>('dashboard');
   const [drawerOpen, setDrawerOpen] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
@@ -88,11 +89,29 @@ export default function App() {
   const [drawerError, setDrawerError] = useState<SyncError | null>(null);
   const [simulateMode, setSimulateMode] = useState<SimulateMode>('live');
 
+  useEffect(() => {
+    getIntegrations().then(data => {
+      setIntegrations(data);
+      setLoading(false);
+    });
+  }, []);
+
+  const [historyLoading, setHistoryLoading] = useState(false);
+
   const selectedIntegration = integrations.find(i => i.id === drawerOpen) ?? null;
 
-  const openDrawer = (integration: Integration) => {
+  const openDrawer = async (integration: Integration) => {
     setDrawerOpen(integration.id);
     setDrawerError(null);
+    setHistoryLoading(true);
+    try {
+      const data = await getHistory(integration.id);
+      setHistory(data);
+    } catch {
+      setHistory([]);
+    } finally {
+      setHistoryLoading(false);
+    }
   };
 
   const closeDrawer = () => {
@@ -105,6 +124,8 @@ export default function App() {
     setSyncing(true);
     setDrawerError(null);
     const intId = drawerOpen;
+
+    setIntegrations(prev => prev.map(i => i.id === intId ? { ...i, status: 'syncing' } : i));
 
     try {
       await new Promise(r => setTimeout(r, 900));
@@ -119,13 +140,14 @@ export default function App() {
           ? 'portier encountered an unexpected server error.'
           : `Connection rejected — check your API credentials (${code}).`;
         setDrawerError({ code: code === 0 ? 'NET' : code, msg });
+        setIntegrations(prev => prev.map(i => i.id === intId ? { ...i, status: 'error' } : i));
         setSyncing(false);
         return;
       }
 
       const json = result.data;
       const integration = integrations.find(i => i.id === intId);
-      const existingConflicts = intId === 'hubspot' ? CONFLICTS_V2 : [];
+      const existingConflicts = await getConflicts(intId);
       const items = buildReviewItems(json.data.sync_approval ? { sync_approval: json.data.sync_approval } : null, existingConflicts);
 
       if (items.length === 0) {
@@ -142,6 +164,7 @@ export default function App() {
       setView('review');
     } catch {
       setDrawerError({ code: 'NET', msg: 'Unable to connect. Check your network.' });
+      setIntegrations(prev => prev.map(i => i.id === intId ? { ...i, status: 'error' } : i));
     }
 
     setSyncing(false);
@@ -205,12 +228,20 @@ export default function App() {
   return (
     <div style={{ fontFamily: T.font, minHeight: '100vh', background: T.bg }}>
       <AppNav onDashboard={() => setView('dashboard')} onAudit={() => setView('audit')} activeView={view} />
-      <IntegrationsList integrations={integrations} onSelect={openDrawer} />
+      {loading ? (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '60vh', gap: 12 }}>
+          <MiniSpinner size={24} color={T.purple} />
+          <span style={{ fontSize: 13, color: T.body }}>Loading integrations...</span>
+        </div>
+      ) : (
+        <IntegrationsList integrations={integrations} onSelect={openDrawer} />
+      )}
 
       {drawerOpen && selectedIntegration && (
         <DetailDrawer
           integration={selectedIntegration}
-          history={HISTORY_V2}
+          history={history}
+          historyLoading={historyLoading}
           onClose={closeDrawer}
           onSyncNow={handleSyncNow}
           syncing={syncing}

@@ -1,18 +1,21 @@
 import {
-  INTEGRATIONS_V2,
-  HISTORY_V2,
   ALL_EVENTS,
   CONFLICTS_V2,
+  HISTORY_V2,
+  INTEGRATIONS_V2,
 } from '@/lib/mockData';
+
 import type {
-  Integration,
-  HistoryEvent,
   AuditEvent,
+  HistoryEvent,
+  Integration,
   ReviewItem,
   SimulateMode,
-  SyncResult,
   SyncApiData,
+  SyncResult,
 } from './types';
+
+export type { SimulateMode };
 
 const API_URL = 'https://portier-takehometest.onrender.com/api/v1/data/sync';
 
