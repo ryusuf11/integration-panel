@@ -1,65 +1,14 @@
-export type IntegrationStatus = 'synced' | 'syncing' | 'conflict' | 'error';
-
-export interface Integration {
-  id: string;
-  name: string;
-  category: string;
-  status: IntegrationStatus;
-  conflicts: number;
-  lastSync: string;
-  version: string;
-  records: number;
-  errorMsg?: string;
-}
-
-export interface HistoryEvent {
-  id: string;
-  ts: string;
-  status: 'synced' | 'error' | 'conflict';
-  label: string;
-  version: string;
-}
-
-export type ReviewItemType = 'update' | 'conflict';
-export type Resolution = 'keep' | 'accept' | null;
-
-export interface ReviewItem {
-  id: string;
-  type: ReviewItemType;
-  entity: string;
-  recordName: string;
-  field: string;
-  label: string;
-  currentValue: string;
-  newValue: string;
-  source: string;
-  selected?: boolean;
-  resolution?: Resolution;
-  warning?: string | null;
-  resolvedBy?: string;
-  note?: string;
-}
-
-export interface AuditEvent {
-  id: string;
-  ts: string;
-  integration: string;
-  status: 'synced' | 'error' | 'conflict';
-  actor: string;
-  summary: string;
-  fields: string[];
-  version: string;
-  resolvedBy?: string;
-  note?: string;
-}
-
-export interface ReadonlyEvent {
-  title: string;
-  ts: string;
-  version: string;
-  source: string;
-  items: ReviewItem[];
-}
+import {
+  IntegrationStatus,
+  Integration,
+  HistoryEvent,
+  ReviewItemType,
+  Resolution,
+  ReviewItem,
+  AuditEvent,
+  ReadonlyEvent,
+  SyncApiData
+} from '@/api/types';
 
 export const INTEGRATIONS_V2: Integration[] = [
   { id: 'hubspot',    name: 'HubSpot',    category: 'CRM',          status: 'conflict', conflicts: 3, lastSync: '15 min ago',  version: 'v0.89', records: 892  },
@@ -100,19 +49,6 @@ export const CONFLICTS_V2: ReviewItem[] = [
   { id: 'c2', type: 'conflict', entity: 'Contact', recordName: 'Evan Roth',  field: 'phone',  label: 'Phone Number',    currentValue: '+1 (415) 000-1234',       newValue: '+1 (628) 555-9876',    source: 'HubSpot', resolution: null },
   { id: 'c3', type: 'conflict', entity: 'Contact', recordName: 'Priya Nair', field: 'status', label: 'Account Status',  currentValue: 'active',                  newValue: 'suspended',            source: 'HubSpot', resolution: null, warning: 'Changing to "suspended" will prevent this user from logging in.' },
 ];
-
-export interface SyncApiData {
-  sync_approval: {
-    application_name: string;
-    changes: Array<{
-      id: string;
-      field_name: string;
-      change_type: string;
-      current_value: string;
-      new_value: string;
-    }>;
-  };
-}
 
 export function buildReviewItems(apiData: SyncApiData | null, existingConflicts: ReviewItem[]): ReviewItem[] {
   const items: ReviewItem[] = [];
@@ -181,7 +117,7 @@ export const ALL_EVENTS: AuditEvent[] = [
   { id: 'e05', ts: 'Today, 6:58 AM',      integration: 'Intercom',   status: 'synced',   actor: 'auto',     summary: '14 customer profiles updated',                       fields: ['profile.email','profile.name','profile.plan'], version: 'v1.03' },
   { id: 'e06', ts: 'Today, 6:00 AM',      integration: 'Salesforce', status: 'synced',   actor: 'auto',     summary: '18 contacts synchronized',                          fields: ['contact.email','contact.phone'], version: 'v1.23' },
   { id: 'e07', ts: 'Yesterday, 6:04 PM',  integration: 'HubSpot',    status: 'synced',   actor: 'auto',     summary: '4 new contacts imported',                            fields: ['contact.name','contact.email'], version: 'v0.87' },
-  { id: 'e08', ts: 'Yesterday, 2:15 PM',  integration: 'Salesforce', status: 'synced',   actor: 'auto',     summary: '2 opportunities updated',                           fields: ['opportunity.stage','opportunity.value'], version: 'v1.22' },
+  { id: 'e08', ts: 'Yesterday, 21:15 PM',  integration: 'Salesforce', status: 'synced',   actor: 'auto',     summary: '2 opportunities updated',                           fields: ['opportunity.stage','opportunity.value'], version: 'v1.22' },
   { id: 'e09', ts: 'Yesterday, 12:00 PM', integration: 'Slack',      status: 'synced',   actor: 'auto',     summary: '3 users provisioned',                               fields: ['user.name','user.email','user.role'], version: 'v1.10' },
   { id: 'e10', ts: 'Yesterday, 10:30 AM', integration: 'HubSpot',    status: 'synced',   actor: 'Sarah K.', summary: '1 conflict resolved manually: user.status',         fields: ['user.status'], version: 'v0.86', resolvedBy: 'Sarah K.', note: 'Confirmed with customer directly.' },
   { id: 'e11', ts: 'Yesterday, 8:55 AM',  integration: 'Notion',     status: 'synced',   actor: 'auto',     summary: '6 pages exported',                                  fields: ['page.title','page.content'], version: 'v0.45' },
