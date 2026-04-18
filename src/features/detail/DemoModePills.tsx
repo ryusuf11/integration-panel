@@ -1,5 +1,5 @@
-import { T } from '../../lib/tokens';
 import type { SimulateMode } from '../../api/sync';
+import { T } from '../../lib/tokens';
 
 interface DemoModePillsProps {
   simulateMode: SimulateMode;

@@ -1,5 +1,5 @@
-import { T } from '../../lib/tokens';
 import { Btn } from '../../components/Btn';
+import { T } from '../../lib/tokens';
 
 export interface SyncError {
   code: number | 'NET';

@@ -1,5 +1,5 @@
-import { T } from '../lib/tokens';
 import type { IntegrationStatus } from '../lib/mockData';
+import { T } from '../lib/tokens';
 
 interface StatusPillProps {
   status: IntegrationStatus;

@@ -1,7 +1,7 @@
+import type { Resolution,ReviewItem } from '../../lib/mockData';
 import { T } from '../../lib/tokens';
-import type { ReviewItem, Resolution } from '../../lib/mockData';
-import { UpdateRow } from './UpdateRow';
 import { ConflictRow } from './ConflictRow';
+import { UpdateRow } from './UpdateRow';
 
 interface EntityGroupData {
   entity: string;

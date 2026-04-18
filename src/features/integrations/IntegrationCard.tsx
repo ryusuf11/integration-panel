@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { T } from '../../lib/tokens';
-import type { Integration } from '../../lib/mockData';
+
 import { IntLogo } from '../../components/IntLogo';
-import { StatusPill } from '../../components/StatusPill';
 import { MiniSpinner } from '../../components/MiniSpinner';
+import { StatusPill } from '../../components/StatusPill';
+import type { Integration } from '../../lib/mockData';
+import { T } from '../../lib/tokens';
 
 interface IntegrationCardProps {
   integration: Integration;

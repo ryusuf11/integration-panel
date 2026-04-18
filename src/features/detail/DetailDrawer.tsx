@@ -1,13 +1,13 @@
-import { T } from '../../lib/tokens';
-import type { Integration, HistoryEvent } from '../../lib/mockData';
-import { READONLY_EVENTS } from '../../lib/mockData';
-import type { SyncError } from './SyncErrorCallout';
 import type { SimulateMode } from '../../api/sync';
+import { Btn } from '../../components/Btn';
 import { IntLogo } from '../../components/IntLogo';
 import { StatusPill } from '../../components/StatusPill';
-import { Btn } from '../../components/Btn';
-import { SyncErrorCallout } from './SyncErrorCallout';
+import type { HistoryEvent,Integration } from '../../lib/mockData';
+import { READONLY_EVENTS } from '../../lib/mockData';
+import { T } from '../../lib/tokens';
 import { DemoModePills } from './DemoModePills';
+import type { SyncError } from './SyncErrorCallout';
+import { SyncErrorCallout } from './SyncErrorCallout';
 
 interface DetailDrawerProps {
   integration: Integration;
