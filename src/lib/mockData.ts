@@ -119,13 +119,17 @@ export function buildReviewItems(apiData: SyncApiData | null, existingConflicts:
 
   const changes = apiData?.sync_approval?.changes ?? [];
   changes.forEach(c => {
+    const fieldParts = c.field_name.split('.');
+    const rawLabel = fieldParts[fieldParts.length - 1] ?? c.field_name;
+    const label = rawLabel.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+
     items.push({
       id: c.id,
       type: 'update',
       entity: 'Contact',
       recordName: 'Evan Roth',
       field: c.field_name,
-      label: c.field_name.split('.').pop()!.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+      label,
       currentValue: c.current_value,
       newValue: c.new_value,
       source: apiData?.sync_approval?.application_name ?? 'Integration',

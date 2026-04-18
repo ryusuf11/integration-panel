@@ -1,6 +1,6 @@
-import { Btn } from '../../components/Btn';
-import type { Integration } from '../../lib/mockData';
-import { T } from '../../lib/tokens';
+import { Btn } from '@/components/Btn';
+import type { Integration } from '@/lib/mockData';
+import { T } from '@/lib/tokens';
 import { IntegrationCard } from './IntegrationCard';
 
 interface IntegrationsListProps {

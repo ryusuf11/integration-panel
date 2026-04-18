@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-import type { Resolution,ReviewItem } from '../../lib/mockData';
-import { T } from '../../lib/tokens';
+import type { Resolution,ReviewItem } from '@/lib/mockData';
+import { T } from '@/lib/tokens';
 
 interface ConflictOptionProps {
   label: string;

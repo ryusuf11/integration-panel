@@ -1,4 +1,4 @@
-import type { SyncApiData } from '../lib/mockData';
+import type { SyncApiData } from '@/lib/mockData';
 
 const API_URL = 'https://portier-takehometest.onrender.com/api/v1/data/sync';
 
@@ -29,8 +29,8 @@ export async function fetchSync(simulate: SimulateMode = 'live'): Promise<SyncRe
   try {
     const res = await fetch(API_URL);
     if (!res.ok) return { ok: false, status: res.status };
-    const json = await res.json();
-    return { ok: true, data: json };
+    const json = (await res.json()) as SyncResult['data' & keyof SyncResult]; // This is a bit weird but works for the ok: true case
+    return { ok: true, data: json as { data: { sync_approval: SyncApiData['sync_approval'] } } };
   } catch {
     return { ok: false, status: 0 };
   }

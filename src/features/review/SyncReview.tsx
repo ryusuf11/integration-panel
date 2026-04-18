@@ -1,9 +1,9 @@
 import { useMemo,useState } from 'react';
 
-import { Btn } from '../../components/Btn';
-import { IntLogo } from '../../components/IntLogo';
-import type { ReadonlyEvent,Resolution, ReviewItem } from '../../lib/mockData';
-import { T } from '../../lib/tokens';
+import { Btn } from '@/components/Btn';
+import { IntLogo } from '@/components/IntLogo';
+import type { ReadonlyEvent,Resolution, ReviewItem } from '@/lib/mockData';
+import { T } from '@/lib/tokens';
 import { EntityGroup } from './EntityGroup';
 
 interface SyncReviewProps {

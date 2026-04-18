@@ -1,6 +1,6 @@
-import { Checkbox } from '../../components/Checkbox';
-import type { ReviewItem } from '../../lib/mockData';
-import { T } from '../../lib/tokens';
+import { Checkbox } from '@/components/Checkbox';
+import type { ReviewItem } from '@/lib/mockData';
+import { T } from '@/lib/tokens';
 
 interface UpdateRowProps {
   item: ReviewItem;

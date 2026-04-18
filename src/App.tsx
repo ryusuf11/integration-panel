@@ -2,18 +2,23 @@ import { useState } from 'react';
 
 import { T } from '@/lib/tokens';
 
-import { fetchSync, type SimulateMode } from './api/sync';
-import { Toast } from './components/Toast';
-import { DetailDrawer } from './features/detail/DetailDrawer';
-import type { SyncError } from './features/detail/SyncErrorCallout';
-import { AuditLog } from './features/history/AuditLog';
-import { IntegrationsList } from './features/integrations/IntegrationsList';
-import { SyncReview } from './features/review/SyncReview';
+import { fetchSync, type SimulateMode } from '@/api/sync';
+import { Toast } from '@/components/Toast';
+import { DetailDrawer } from '@/features/detail/DetailDrawer';
+import type { SyncError } from '@/features/detail/SyncErrorCallout';
+import { AuditLog } from '@/features/history/AuditLog';
+import { IntegrationsList } from '@/features/integrations/IntegrationsList';
+import { SyncReview } from '@/features/review/SyncReview';
 import {
   buildReviewItems,
-CONFLICTS_V2, HISTORY_V2,   type Integration,   INTEGRATIONS_V2, READONLY_EVENTS,
-type ReadonlyEvent,
-type ReviewItem, } from './lib/mockData';
+  CONFLICTS_V2,
+  HISTORY_V2,
+  type Integration,
+  INTEGRATIONS_V2,
+  READONLY_EVENTS,
+  type ReadonlyEvent,
+  type ReviewItem,
+} from '@/lib/mockData';
 
 type AppView = 'dashboard' | 'audit' | 'review' | 'review-readonly';
 
