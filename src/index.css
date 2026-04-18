@@ -1,11 +1,42 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-body {
-  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #f8fafc;
-  color: #273951;
-  -webkit-font-smoothing: antialiased;
-  font-feature-settings: "ss01";
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #061b31;
+    --primary: #533afd;
+    --primary-foreground: #ffffff;
+    --navy: #061b31;
+    --label: #273951;
+    --body: #64748d;
+    --border: #e5edf5;
+    
+    /* Brand & Dark */
+    --brand-dark: #1c1e54;
+    --dark-navy: #0d253d;
+    
+    /* Accents */
+    --ruby: #ea2261;
+    --magenta: #f96bee;
+    --magenta-light: #ffd7ef;
+    
+    /* Interactive/Success/Warning */
+    --success: #15be53;
+    --success-text: #108c3d;
+    --lemon: #9b6829;
+    --purple-hover: #4434d4;
+    --purple-deep: #2e2b8c;
+    --purple-light: #b9b9f9;
+    --purple-mid: #665efd;
+    
+    /* Borders */
+    --border-purple: #b9b9f9;
+    --border-soft-purple: #d6d9fc;
+    --border-magenta: #ffd7ef;
+    --border-dashed: #362baa;
+  }
 }
 
 #root {
