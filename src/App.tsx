@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { fetchSync, getConflicts, getHistory, getIntegrations, type SimulateMode } from '@/api/sync';
+import { EmptyState } from '@/components/EmptyState';
 import { MiniSpinner } from '@/components/MiniSpinner';
 import { Toast } from '@/components/Toast';
 import { DetailDrawer } from '@/features/detail/DetailDrawer';
@@ -88,6 +89,15 @@ export default function App() {
   const [readonlyMeta, setReadonlyMeta] = useState<ReadonlyEvent | null>(null);
   const [drawerError, setDrawerError] = useState<SyncError | null>(null);
   const [simulateMode, setSimulateMode] = useState<SimulateMode>('live');
+  const [refreshing, setRefreshing] = useState(false);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    const data = await getIntegrations();
+    setIntegrations(data);
+    setRefreshing(false);
+    setToast({ msg: 'Integrations refreshed.', type: 'success' });
+  };
 
   useEffect(() => {
     getIntegrations().then(data => {
@@ -129,7 +139,7 @@ export default function App() {
 
     try {
       await new Promise(r => setTimeout(r, 900));
-      const result = await fetchSync(simulateMode);
+      const result = await fetchSync(simulateMode, intId);
 
       if (!result.ok) {
         const code = result.status;
@@ -233,8 +243,10 @@ export default function App() {
           <MiniSpinner size={24} color={T.purple} />
           <span style={{ fontSize: 13, color: T.body }}>Loading integrations...</span>
         </div>
+      ) : integrations.length === 0 ? (
+        <EmptyState />
       ) : (
-        <IntegrationsList integrations={integrations} onSelect={openDrawer} />
+        <IntegrationsList integrations={integrations} onSelect={openDrawer} onRefresh={handleRefresh} isRefreshing={refreshing} />
       )}
 
       {drawerOpen && selectedIntegration && (

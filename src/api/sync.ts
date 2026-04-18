@@ -60,8 +60,9 @@ export async function getConflicts(integrationId: string): Promise<ReviewItem[]>
   return withDelay([]);
 }
 
-export async function fetchSync(simulate: SimulateMode = 'live'): Promise<SyncResult> {
+export async function fetchSync(simulate: SimulateMode = 'live', applicationId?: string): Promise<SyncResult> {
   const delay = simulate === 'live' ? 0 : 600; // Small delay for mock modes
+  const appId = applicationId ?? 'hubspot';
 
   if (simulate === '400') return withDelay({ ok: false, status: 400 }, delay, delay);
   if (simulate === '500') return withDelay({ ok: false, status: 500 }, delay, delay);
@@ -69,7 +70,8 @@ export async function fetchSync(simulate: SimulateMode = 'live'): Promise<SyncRe
   if (simulate === '200') return withDelay({ ok: true, data: MOCK_200_DATA }, delay, delay);
 
   try {
-    const res = await fetch(API_URL);
+    const url = applicationId ? `${API_URL}?application_id=${applicationId}` : API_URL;
+    const res = await fetch(url);
     if (!res.ok) return withDelay({ ok: false, status: res.status }, delay, delay);
     const json = (await res.json()) as { data: SyncApiData };
     return withDelay({ ok: true, data: json }, delay, delay);
