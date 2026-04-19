@@ -38,9 +38,11 @@ export interface ReviewItem {
   currentValue: string;
   newValue: string;
   source: string;
-  resolution: Resolution | null;
+  resolution: 'keep' | 'accept' | null;
   selected?: boolean;
-  warning?: string;
+  warning?: string | null;
+  resolvedBy?: string;
+  note?: string;
 }
 
 export interface AuditEvent {
