@@ -18,12 +18,12 @@ export const INTEGRATIONS_V2: Integration[] = [
 
 export const HISTORY_V2: Record<string, HistoryEvent[]> = {
   hubspot: [
-    { id: 'h5', ts: 'Today, 9:43 AM',       status: 'conflict', label: '3 conflicts need review',        version: 'v0.89' },
     { id: 'h4', ts: 'Today, 7:12 AM',       status: 'synced',   label: '12 fields updated automatically', version: 'v0.88' },
     { id: 'h3', ts: 'Yesterday, 6:04 PM',   status: 'synced',   label: '4 new contacts imported',         version: 'v0.87' },
     { id: 'h2', ts: 'Yesterday, 10:30 AM',  status: 'synced',   label: '1 conflict resolved by Sarah K.', version: 'v0.86' },
   ],
   salesforce: [
+    { id: 's4', ts: 'Today, 10:15 AM',     status: 'synced', label: '11 complex updates processed', version: 'v1.25' },
     { id: 's3', ts: 'Today, 9:56 AM',      status: 'synced', label: '5 leads updated',             version: 'v1.24' },
     { id: 's2', ts: 'Today, 6:00 AM',      status: 'synced', label: '18 contacts synchronized',    version: 'v1.23' },
     { id: 's1', ts: 'Yesterday, 2:15 PM',  status: 'synced', label: '2 opportunities updated',     version: 'v1.22' },
@@ -104,10 +104,28 @@ export const READONLY_EVENTS: Record<string, ReadonlyEvent> = {
       { id: 'r7', type: 'conflict', entity: 'Contact', recordName: 'Priya Nair', field: 'status', label: 'Account Status', currentValue: 'suspended', newValue: 'active', source: 'HubSpot', resolution: 'accept', resolvedBy: 'Sarah K.', note: 'Confirmed with customer directly.' },
     ],
   },
+  s4: {
+    title: 'Salesforce sync — 11 complex updates',
+    ts: 'Today, 10:15 AM', version: 'v1.25', source: 'Salesforce',
+    items: [
+      { id: 'change_001', type: 'delete', entity: 'User', recordName: 'User', field: 'id', label: 'user.id', currentValue: '7c8d9e0f-1a2b-3c4d-5e6f-7a8b9c0d1e2f', newValue: '', source: 'Salesforce', resolution: null },
+      { id: 'change_002', type: 'update', entity: 'User', recordName: 'User', field: 'phone', label: 'user.phone', currentValue: '+1-800-555-0101', newValue: '+1-800-555-0199', source: 'Salesforce', resolution: null },
+      { id: 'change_003', type: 'update', entity: 'User', recordName: 'User', field: 'email', label: 'user.email', currentValue: 'alice@techcorp.com', newValue: 'alice.wong@techcorp.com', source: 'Salesforce', resolution: null },
+      { id: 'change_004', type: 'update', entity: 'User', recordName: 'User', field: 'name', label: 'user.name', currentValue: 'Charlie B.', newValue: 'Charlie Brown', source: 'Salesforce', resolution: null },
+      { id: 'change_005', type: 'update', entity: 'User', recordName: 'User', field: 'role', label: 'user.role', currentValue: 'guest', newValue: 'user', source: 'Salesforce', resolution: null },
+      { id: 'change_006', type: 'update', entity: 'User', recordName: 'User', field: 'status', label: 'user.status', currentValue: 'suspended', newValue: 'active', source: 'Salesforce', resolution: null },
+      { id: 'change_007', type: 'update', entity: 'User', recordName: 'User', field: 'email', label: 'user.email', currentValue: 'bob.old@corp.com', newValue: 'bob@corp.com', source: 'Salesforce', resolution: null },
+      { id: 'change_008', type: 'update', entity: 'Key', recordName: 'Key', field: 'key_type', label: 'key.key_type', currentValue: 'temporary', newValue: 'permanent', source: 'Salesforce', resolution: null },
+      { id: 'change_009', type: 'add', entity: 'Key', recordName: 'Key', field: 'id', label: 'key.id', currentValue: '', newValue: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890', source: 'Salesforce', resolution: null },
+      { id: 'change_010', type: 'update', entity: 'User', recordName: 'User', field: 'name', label: 'user.name', currentValue: 'Alice Tan', newValue: 'Alice Tan-Wong', source: 'Salesforce', resolution: null },
+      { id: 'change_011', type: 'delete', entity: 'Key', recordName: 'Key', field: 'id', label: 'key.id', currentValue: 'd4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f90', newValue: '', source: 'Salesforce', resolution: null },
+    ],
+  }
 };
 
 export const ALL_EVENTS: AuditEvent[] = [
-  { id: 'e01', ts: 'Today, 9:43 AM',      integration: 'HubSpot',    status: 'conflict', actor: 'auto',     summary: '3 conflicts detected, pending review',              fields: ['user.email','user.phone','user.status'], version: 'v0.89' },
+  { id: 's4', ts: 'Today, 10:15 AM',      integration: 'Salesforce', status: 'synced',   actor: 'auto',     summary: '11 complex updates processed',                      fields: ['user.id','user.phone','user.email','user.name','user.role','user.status','key.key_type','key.id'], version: 'v1.25' },
+  { id: 'e01', ts: 'Today, 9:43 AM',      integration: 'HubSpot',    status: 'synced',   actor: 'auto',     summary: '3 conflicts resolved automatically',                fields: ['user.email','user.phone','user.status'], version: 'v0.89' },
   { id: 'e02', ts: 'Today, 9:56 AM',      integration: 'Salesforce', status: 'synced',   actor: 'auto',     summary: '5 leads updated',                                   fields: ['lead.score','lead.stage','lead.owner','lead.lastContact','lead.nextStep'], version: 'v1.24' },
   { id: 'e03', ts: 'Today, 8:58 AM',      integration: 'Slack',      status: 'error',    actor: 'auto',     summary: '502 — integration server unreachable',               fields: [], version: 'v1.11' },
   { id: 'e04', ts: 'Today, 7:12 AM',      integration: 'HubSpot',    status: 'synced',   actor: 'auto',     summary: '12 fields updated automatically',                    fields: ['contact.email','contact.title','deal.stage','deal.amount','deal.closeDate','contact.phone','contact.company'], version: 'v0.88' },
@@ -120,3 +138,5 @@ export const ALL_EVENTS: AuditEvent[] = [
   { id: 'e11', ts: 'Yesterday, 8:55 AM',  integration: 'Notion',     status: 'synced',   actor: 'auto',     summary: '6 pages exported',                                  fields: ['page.title','page.content'], version: 'v0.45' },
   { id: 'e12', ts: '2 days ago, 9:00 AM', integration: 'HubSpot',    status: 'synced',   actor: 'Marcus T.',summary: 'Bulk import: 89 records',                           fields: [], version: 'v0.85', resolvedBy: 'Marcus T.' },
 ];
+
+export const REVIEWABLE_EVENT_IDS = new Set(Object.keys(READONLY_EVENTS));
