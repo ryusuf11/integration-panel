@@ -60,6 +60,8 @@ See: .planning/PROJECT.md
 - **D-09:** Shadcn UI with New York style and Slate base color for components.
 - **D-10:** Inter font with 'ss01' (stylistic set) globally enabled for improved readability.
 - **D-11:** Centralized API types and async mock API with simulated latency (500-800ms).
+- **D-12:** IntegrationsList is self-contained — fetches via getIntegrations(), no prop injection from App.tsx.
+- **D-13:** Service icons use colored-div initials (hash-based color) — IntLogo was removed in Phase 2 reset.
 
 ### Todos
 (None)
@@ -69,6 +71,6 @@ See: .planning/PROJECT.md
 
 ## Session Continuity
 
-**Last session:** Executed 03-01-PLAN.md (Data Layer Foundation). Created src/api/sync.ts with getIntegrations() and src/components/EmptyState.tsx.
-**Stopped at:** 03-01 complete. Next: 03-02-PLAN.md (Feature Refactor & Implementation).
-**Resume file:** .planning/phases/03-integrations-list/03-02-PLAN.md
+**Last session:** Executed 03-02-PLAN.md (Feature Refactor & Implementation). Created IntegrationCard.tsx and IntegrationsList.tsx; updated App.tsx to render self-contained IntegrationsList.
+**Stopped at:** 03-02 complete. Next: 03-03-PLAN.md (Validation).
+**Resume file:** .planning/phases/03-integrations-list/03-03-PLAN.md
