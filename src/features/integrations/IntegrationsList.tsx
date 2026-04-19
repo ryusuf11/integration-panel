@@ -1,6 +1,4 @@
-import { useEffect, useState } from 'react';
-
-import { getIntegrations } from '@/api/sync';
+import { useIntegrations } from '@/hooks/useIntegrations';
 import type { Integration } from '@/api/types';
 import { EmptyState } from '@/components/EmptyState';
 import { MiniSpinner } from '@/components/MiniSpinner';
@@ -13,35 +11,11 @@ interface IntegrationsListProps {
 }
 
 export function IntegrationsList({ onSelect }: IntegrationsListProps) {
-  const [integrations, setIntegrations] = useState<Integration[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: integrations = [], isLoading: loading, refetch } = useIntegrations();
 
   const fetchIntegrations = () => {
-    setLoading(true);
-    getIntegrations()
-      .then((data) => {
-        setIntegrations(data);
-      })
-      .catch(() => {
-        setIntegrations([]);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    refetch();
   };
-
-  useEffect(() => {
-    void getIntegrations()
-      .then((data) => {
-        setIntegrations(data);
-      })
-      .catch(() => {
-        setIntegrations([]);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
 
   const needsAttention = integrations.filter(
     (i) => i.status === 'conflict' || i.status === 'error'

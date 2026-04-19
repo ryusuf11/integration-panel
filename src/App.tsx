@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import type { Integration } from '@/api/types';
 import { IntegrationsList } from '@/features/integrations/IntegrationsList';
+import { DetailDrawer } from '@/features/detail/DetailDrawer';
 import { T } from '@/lib/tokens';
 
 export default function App() {
@@ -76,96 +77,8 @@ export default function App() {
         <IntegrationsList onSelect={handleSelect} />
       </main>
 
-      {/* Detail panel placeholder — wired up in Phase 4 */}
       {selectedIntegration && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 200,
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'flex-end',
-          }}
-        >
-          {/* Backdrop */}
-          <div
-            onClick={handleCloseDetail}
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'rgba(6,27,49,0.25)',
-            }}
-          />
-
-          {/* Detail panel */}
-          <div
-            style={{
-              position: 'relative',
-              width: 420,
-              height: '100vh',
-              background: T.white,
-              borderLeft: `1px solid ${T.border}`,
-              boxShadow: T.shadow.md,
-              display: 'flex',
-              flexDirection: 'column',
-              padding: '24px',
-              gap: 16,
-              overflowY: 'auto',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <h2
-                style={{
-                  fontSize: 16,
-                  fontWeight: 700,
-                  color: T.navy,
-                  fontFamily: T.font,
-                  margin: 0,
-                  letterSpacing: '-0.02em',
-                }}
-              >
-                {selectedIntegration.name}
-              </h2>
-              <button
-                onClick={handleCloseDetail}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  color: T.muted,
-                  padding: 4,
-                  borderRadius: T.r.sm,
-                  lineHeight: 1,
-                }}
-                aria-label="Close"
-              >
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
-
-            <p style={{ fontSize: 13, color: T.body, fontFamily: T.font, margin: 0 }}>
-              Detail view coming in Phase 4.
-            </p>
-
-            <dl style={{ fontSize: 13, fontFamily: T.font, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {[
-                ['Category', selectedIntegration.category],
-                ['Status', selectedIntegration.status],
-                ['Version', `v${selectedIntegration.version}`],
-                ['Records', String(selectedIntegration.records)],
-                ['Last Sync', selectedIntegration.lastSync],
-              ].map(([label, value]) => (
-                <div key={label} style={{ display: 'flex', gap: 12 }}>
-                  <dt style={{ width: 80, color: T.muted, flexShrink: 0 }}>{label}</dt>
-                  <dd style={{ color: T.navy, margin: 0, fontFeatureSettings: '"tnum"' }}>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
+        <DetailDrawer integration={selectedIntegration} onClose={handleCloseDetail} />
       )}
     </div>
   );
