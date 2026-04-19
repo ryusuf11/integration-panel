@@ -1,11 +1,10 @@
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 
-import { fetchReadonlyEvent } from '@/api/sync'
-import type { ReadonlyEventMeta, ReviewItem } from '@/api/types'
+import type { ReviewItem } from '@/api/types'
 
 interface UseAppStateOptions {
-  navigateToReview: () => void
-  navigateToReadonlyReview: () => void
+  navigateToReview: (id?: string) => void
+  navigateToReadonlyReview: (id?: string) => void
   navigateToDashboard: () => void
   closeDrawer: () => void
   showToast: (msg: string, type: 'success' | 'error') => void
@@ -18,61 +17,39 @@ export function useAppState({
   closeDrawer,
   showToast,
 }: UseAppStateOptions) {
-  const [reviewItems, setReviewItems] = useState<ReviewItem[]>([])
-  const [reviewSource, setReviewSource] = useState<string>('')
-  const [readonlyMeta, setReadonlyMeta] = useState<ReadonlyEventMeta | null>(null)
 
   const handleReviewFromSync = useCallback(
-    (items: ReviewItem[], source: string) => {
-      setReviewItems(items)
-      setReviewSource(source)
+    (_items: ReviewItem[], _source: string, integrationId?: string) => {
       closeDrawer()
-      navigateToReview()
+      navigateToReview(integrationId)
     },
     [closeDrawer, navigateToReview],
   )
 
   const handleApplyReview = useCallback(
-    (total: number) => {
-      setReviewItems([])
+    (total: number, source: string) => {
       navigateToDashboard()
-      showToast(`${total} change${total !== 1 ? 's' : ''} applied from ${reviewSource}.`, 'success')
+      showToast(`${total} change${total !== 1 ? 's' : ''} applied from ${source}.`, 'success')
     },
-    [navigateToDashboard, reviewSource, showToast],
+    [navigateToDashboard, showToast],
   )
 
   const handleOpenHistoryReview = useCallback(
     async (eventId: string) => {
-      try {
-        const data = await fetchReadonlyEvent(eventId)
-        if (data) {
-          setReviewItems(data.items)
-          setReviewSource(data.source)
-          const { title, ts, version, source } = data
-          setReadonlyMeta({ title, ts, version, source })
-          navigateToReadonlyReview()
-        } else {
-          showToast('Cannot load readonly history data', 'error')
-        }
-      } catch {
-        showToast('Failed fetching history details', 'error')
-      }
+      navigateToReadonlyReview(eventId)
     },
-    [navigateToReadonlyReview, showToast],
+    [navigateToReadonlyReview],
   )
 
   const cancelReview = useCallback(() => {
-    setReviewItems([])
     navigateToDashboard()
   }, [navigateToDashboard])
 
   return {
-    reviewItems,
-    reviewSource,
-    readonlyMeta,
     handleReviewFromSync,
     handleApplyReview,
     handleOpenHistoryReview,
     cancelReview,
+    navigateToDashboard,
   }
 }

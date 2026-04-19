@@ -6,6 +6,6 @@ import type { Integration } from '@/api/types';
 export function useIntegrations() {
   return useQuery<Integration[], Error>({
     queryKey: ['integrations'],
-    queryFn: getIntegrations,
+    queryFn: ({ signal }) => getIntegrations(signal),
   });
 }

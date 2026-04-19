@@ -37,6 +37,7 @@ export default defineConfig([
       'simple-import-sort/exports': 'error',
       'react/forbid-dom-props': ['warn', { forbid: ['style'] }],
       'react/forbid-component-props': ['warn', { forbid: ['style'] }],
+      'react-refresh/only-export-components': 'off'
     },
   },
 ])

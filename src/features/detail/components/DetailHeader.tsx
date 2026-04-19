@@ -1,6 +1,6 @@
+import type { Integration } from '@/api/types';
 import { IntLogo } from '@/components/ui/int-logo';
 import { StatusPill } from '@/components/ui/status-pill';
-import type { Integration } from '@/api/types';
 
 interface DetailHeaderProps {
   integration: Integration;

@@ -1,10 +1,11 @@
+import { getErrorMessage } from '@/api/errors'
+import type { DrawerErrorState, Integration, ReviewItem } from '@/api/types'
 import { useSyncMutation } from '@/hooks/useSyncMutation'
 import { HISTORY_V2 } from '@/lib/mockData'
-import type { DrawerErrorState, Integration, ReviewItem } from '@/api/types'
 
 interface UseDetailDrawerProps {
   integration: Integration
-  onReviewFromSync?: (items: ReviewItem[], source: string) => void
+  onReviewFromSync?: (items: ReviewItem[], source: string, integrationId?: string) => void
   onSetDrawerError?: (err: DrawerErrorState) => void
 }
 
@@ -15,17 +16,23 @@ export function useDetailDrawer({
 }: UseDetailDrawerProps) {
   const { mutate, isPending } = useSyncMutation(integration.id)
 
-  const handleSync = () => {
-    mutate(undefined, {
+  const handleSync = (signal?: AbortSignal) => {
+    mutate(signal, {
       onSuccess: (items) => {
         if (items && items.length > 0) {
-          onReviewFromSync?.(items, integration.name)
+          onReviewFromSync?.(items, integration.name, integration.id)
+        } else {
+          onSetDrawerError?.({
+            code: 'NET',
+            msg: 'No changes detected in the payload.',
+          })
         }
       },
       onError: (err: Error) => {
+        if (err.message === 'Aborted') return
         onSetDrawerError?.({
           code: 'NET',
-          msg: err.message || 'An unknown error occurred.',
+          msg: getErrorMessage(err),
         })
       },
     })

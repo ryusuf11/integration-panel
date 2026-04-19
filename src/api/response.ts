@@ -45,6 +45,11 @@ export function mapToReviewItem(
   const entity = parts.length > 1 ? parts[0] : 'Record'
   const field = parts.length > 1 ? parts.slice(1).join('.') : fieldName
 
+  const rawLabel = parts[parts.length - 1] ?? fieldName
+  const label = rawLabel
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (l: string) => l.toUpperCase())
+
   let changeType: ReviewItemType = 'update'
   if (change.change_type === 'ADD') {
     changeType = 'add'
@@ -58,7 +63,7 @@ export function mapToReviewItem(
     entity: entity.charAt(0).toUpperCase() + entity.slice(1),
     recordName: entity,
     field,
-    label: fieldName,
+    label,
     currentValue:
       change.current_value == null ? '' : String(change.current_value),
     newValue: change.new_value == null ? '' : String(change.new_value),

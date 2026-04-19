@@ -1,6 +1,7 @@
+import { RefreshCw } from 'lucide-react'
+
 import type { DrawerErrorState, Integration, ReviewItem } from '@/api/types'
 import { MiniSpinner } from '@/components/ui/mini-spinner'
-import { RefreshCw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 import { ConflictCallout } from './components/ConflictCallout'
@@ -15,7 +16,7 @@ interface DetailDrawerProps {
   integration: Integration
   onClose: () => void
   onOpenHistoryReview?: (eventId: string) => void
-  onReviewFromSync?: (items: ReviewItem[], source: string) => void
+  onReviewFromSync?: (items: ReviewItem[], source: string, integrationId?: string) => void
   drawerError?: DrawerErrorState
   onSetDrawerError?: (err: DrawerErrorState) => void
   isLoading?: boolean
@@ -78,7 +79,7 @@ export function DetailDrawer({
               {/* Sync Action */}
               <div>
                 <button
-                  onClick={handleSync}
+                  onClick={() => handleSync()}
                   disabled={isPending}
                   className={cn(
                     'inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-sm',

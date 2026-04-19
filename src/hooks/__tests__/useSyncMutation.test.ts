@@ -18,7 +18,7 @@ describe('useSyncMutation', () => {
   it('handles success state correctly', async () => {
     const { result } = renderHook(() => useSyncMutation('hubspot'), { wrapper });
     
-    result.current.mutate();
+    result.current.mutate(undefined);
     
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true);
@@ -30,7 +30,7 @@ describe('useSyncMutation', () => {
   it('handles error state correctly', async () => {
     const { result } = renderHook(() => useSyncMutation('hubspot'), { wrapper });
     
-    result.current.mutate();
+    result.current.mutate(undefined);
     
     await waitFor(() => {
       expect(result.current.isError).toBe(true);

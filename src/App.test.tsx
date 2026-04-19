@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { Integration } from '@/api/types';
+
 import App from './App';
 import { INTEGRATIONS_V2 } from './lib/mockData';
 

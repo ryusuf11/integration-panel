@@ -348,7 +348,7 @@ export const READONLY_EVENTS: Record<string, ReadonlyEvent> = {
       },
     ],
   },
-  e10: {
+  e11: {
     title: 'HubSpot conflict resolved by Sarah K.',
     ts: 'Yesterday, 10:30 AM',
     version: 'v0.86',
@@ -507,6 +507,28 @@ export const READONLY_EVENTS: Record<string, ReadonlyEvent> = {
         newValue: '',
         source: 'Salesforce',
         resolution: null,
+      },
+    ],
+  },
+  e10: {
+    title: 'HubSpot conflict resolved by Sarah K.',
+    ts: 'Yesterday, 10:30 AM',
+    version: 'v0.86',
+    source: 'HubSpot',
+    items: [
+      {
+        id: 'r7',
+        type: 'conflict',
+        entity: 'Contact',
+        recordName: 'Priya Nair',
+        field: 'status',
+        label: 'Account Status',
+        currentValue: 'suspended',
+        newValue: 'active',
+        source: 'HubSpot',
+        resolution: 'accept',
+        resolvedBy: 'Sarah K.',
+        note: 'Confirmed with customer directly.',
       },
     ],
   },

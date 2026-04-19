@@ -1,4 +1,5 @@
 import type { ReadonlyEventMeta, ReviewItem } from '@/api/types';
+import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { cn } from '@/lib/utils';
 
 import { ChangeRow } from './components/ChangeRow';
@@ -12,6 +13,7 @@ interface SyncReviewProps {
   source: string;
   readonly?: boolean;
   readonlyMeta?: ReadonlyEventMeta;
+  isApplying?: boolean;
   onApply: (total: number) => void;
   onCancel: () => void;
 }
@@ -21,6 +23,7 @@ export function SyncReview({
   source,
   readonly,
   readonlyMeta,
+  isApplying,
   onApply,
   onCancel,
 }: SyncReviewProps) {
@@ -43,6 +46,7 @@ export function SyncReview({
         unresolvedCount={unresolvedCount}
         totalToApply={totalToApply}
         canApply={canApply}
+        isApplying={isApplying}
         onApply={onApply}
         onCancel={onCancel}
       />
@@ -52,8 +56,13 @@ export function SyncReview({
 
         {/* Empty state */}
         {items.length === 0 && (
-          <div className="text-center py-20 text-muted text-sm border-2 border-dashed border-border rounded-xl">
-            No changes detected in the payload.
+          <div className="animate-in fade-in duration-300">
+            <h2 className="text-[14px] font-bold text-navy border-b border-border pb-2 uppercase tracking-[0.04em]">
+              Changes
+            </h2>
+            <div className="text-center py-20 text-muted text-sm border-2 border-dashed border-border rounded-xl mt-4">
+              No changes detected in the payload.
+            </div>
           </div>
         )}
 
@@ -116,18 +125,26 @@ export function SyncReview({
             </button>
             <button
               onClick={() => onApply(totalToApply)}
-              disabled={!canApply}
+              disabled={!canApply || isApplying}
               className={cn(
                 'text-[14px] font-semibold px-8 py-3 rounded-md border-none transition-all flex items-center gap-2',
-                canApply
+                canApply && !isApplying
                   ? 'bg-primary text-white cursor-pointer hover:bg-primary-hover shadow-[0_4px_14px_rgba(83,58,253,0.3)] hover:-translate-y-[1px]'
                   : 'bg-background border border-border text-muted cursor-not-allowed'
               )}
             >
-              {canApply
-                ? `Apply ${totalToApply} change${totalToApply !== 1 ? 's' : ''}`
-                : `Resolve ${unresolvedCount} conflict${unresolvedCount !== 1 ? 's' : ''} first`}
-              {canApply && <span>→</span>}
+              {isApplying ? (
+                <>
+                  <MiniSpinner size={16} color="currentColor" />
+                  Applying changes...
+                </>
+              ) : canApply ? (
+                <>
+                  Apply {totalToApply} change{totalToApply !== 1 ? 's' : ''} <span>→</span>
+                </>
+              ) : (
+                `Resolve ${unresolvedCount} conflict${unresolvedCount !== 1 ? 's' : ''} first`
+              )}
             </button>
           </div>
         )}

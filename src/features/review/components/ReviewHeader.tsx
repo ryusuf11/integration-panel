@@ -1,4 +1,5 @@
 import type { ReadonlyEventMeta } from '@/api/types';
+import { MiniSpinner } from '@/components/ui/mini-spinner';
 import { cn } from '@/lib/utils';
 
 interface ReviewHeaderProps {
@@ -8,6 +9,7 @@ interface ReviewHeaderProps {
   unresolvedCount: number;
   totalToApply: number;
   canApply: boolean;
+  isApplying?: boolean;
   onApply: (total: number) => void;
   onCancel: () => void;
 }
@@ -19,6 +21,7 @@ export function ReviewHeader({
   unresolvedCount,
   totalToApply,
   canApply,
+  isApplying,
   onApply,
   onCancel,
 }: ReviewHeaderProps) {
@@ -39,15 +42,22 @@ export function ReviewHeader({
           {!readonly && (
             <button
               onClick={() => onApply(totalToApply)}
-              disabled={!canApply}
+              disabled={!canApply || isApplying}
               className={cn(
-                'text-[13px] font-semibold px-4 py-1.5 rounded-sm border-none transition-all cursor-pointer',
-                canApply
+                'text-[13px] font-semibold px-4 py-1.5 rounded-sm border-none transition-all cursor-pointer flex items-center gap-2',
+                canApply && !isApplying
                   ? 'bg-primary text-white hover:bg-primary-hover shadow-[0_2px_8px_rgba(83,58,253,0.25)]'
                   : 'bg-background text-muted cursor-not-allowed border border-border'
               )}
             >
-              Apply {totalToApply > 0 ? `${totalToApply} change${totalToApply !== 1 ? 's' : ''}` : 'changes'}
+              {isApplying ? (
+                <>
+                  <MiniSpinner size={14} color="currentColor" />
+                  Applying...
+                </>
+              ) : (
+                `Apply ${totalToApply > 0 ? `${totalToApply} change${totalToApply !== 1 ? 's' : ''}` : 'changes'}`
+              )}
             </button>
           )}
         </div>

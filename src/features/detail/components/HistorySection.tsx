@@ -1,6 +1,6 @@
-import { cn } from '@/lib/utils'
-import { REVIEWABLE_EVENT_IDS } from '@/lib/mockData'
 import type { HistoryEvent } from '@/api/types'
+import { REVIEWABLE_EVENT_IDS } from '@/lib/mockData'
+import { cn } from '@/lib/utils'
 
 interface HistorySectionProps {
   history: HistoryEvent[]

@@ -1,5 +1,6 @@
 import type { Integration } from '@/api/types'
 import { IntLogo } from '@/components/ui/int-logo'
+import { LoadingState } from '@/components/ui/loading-state'
 import { MiniSpinner } from '@/components/ui/mini-spinner'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useIntegrations } from '@/hooks/useIntegrations'
@@ -15,8 +16,8 @@ export function IntegrationsList({ onSelect }: IntegrationsListProps) {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center py-20">
-        <MiniSpinner />
+      <div className="flex items-center justify-center h-screen">
+        <LoadingState fullPage={false} message="Loading integrations..." />
       </div>
     )
   }

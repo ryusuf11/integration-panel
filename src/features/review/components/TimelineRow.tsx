@@ -1,5 +1,6 @@
 import type { ReviewItem } from '@/api/types';
 import { cn } from '@/lib/utils';
+
 import { ConflictCard } from './ConflictCard';
 
 interface TimelineRowProps {

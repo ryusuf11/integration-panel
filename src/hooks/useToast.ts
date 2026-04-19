@@ -1,26 +1,20 @@
-import { useState, useCallback } from 'react';
+import { toast } from 'sonner'
 
-export type ToastType = 'success' | 'error';
-
-export interface ToastState {
-  msg: string;
-  type: ToastType;
-}
+export type ToastType = 'success' | 'error'
 
 export function useToast() {
-  const [toast, setToast] = useState<ToastState | null>(null);
-
-  const showToast = useCallback((msg: string, type: ToastType = 'success') => {
-    setToast({ msg, type });
-  }, []);
-
-  const hideToast = useCallback(() => {
-    setToast(null);
-  }, []);
+  const showToast = (msg: string, type: ToastType = 'success') => {
+    if (type === 'error') {
+      toast.error(msg)
+    } else {
+      toast.success(msg)
+    }
+  }
 
   return {
-    toast,
     showToast,
-    hideToast,
-  };
+    // Provide dummy values to avoid breaking components that expect them
+    toast: null,
+    hideToast: () => {},
+  }
 }
