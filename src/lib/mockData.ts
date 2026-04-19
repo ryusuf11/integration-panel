@@ -13,9 +13,9 @@ export type {
   Integration,
   IntegrationStatus,
   ReadonlyEvent,
+  Resolution,
   ReviewItem,
   SyncApiData,
-  Resolution,
 } from '@/api/types';
 
 export const INTEGRATIONS_V2: Integration[] = [

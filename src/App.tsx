@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { T } from '@/lib/tokens';
+
 import type { Integration } from '@/api/types';
 import { IntegrationsList } from '@/features/integrations/IntegrationsList';
+import { T } from '@/lib/tokens';
 
 export default function App() {
   const [selectedIntegration, setSelectedIntegration] = useState<Integration | null>(null);

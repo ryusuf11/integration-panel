@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import type { Integration } from '@/api/types';
+
 import { getIntegrations } from '@/api/sync';
-import { IntegrationCard } from './IntegrationCard';
+import type { Integration } from '@/api/types';
 import { EmptyState } from '@/components/EmptyState';
 import { MiniSpinner } from '@/components/MiniSpinner';
 import { T } from '@/lib/tokens';
+
+import { IntegrationCard } from './IntegrationCard';
 
 interface IntegrationsListProps {
   onSelect: (integration: Integration) => void;
@@ -29,7 +31,16 @@ export function IntegrationsList({ onSelect }: IntegrationsListProps) {
   };
 
   useEffect(() => {
-    fetchIntegrations();
+    void getIntegrations()
+      .then((data) => {
+        setIntegrations(data);
+      })
+      .catch(() => {
+        setIntegrations([]);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
   const needsAttention = integrations.filter(
