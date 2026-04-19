@@ -1,15 +1,16 @@
-import { useSyncMutation } from '@/hooks/useSyncMutation';
 import type { Integration } from '@/api/types';
 import { MiniSpinner } from '@/components/MiniSpinner';
+import { useSyncMutation } from '@/hooks/useSyncMutation';
 import { T } from '@/lib/tokens';
 
 interface DetailDrawerProps {
   integration: Integration;
   onClose: () => void;
+  onResolveConflicts?: () => void;
   isLoading?: boolean;
 }
 
-export function DetailDrawer({ integration, onClose, isLoading = false }: DetailDrawerProps) {
+export function DetailDrawer({ integration, onClose, onResolveConflicts, isLoading = false }: DetailDrawerProps) {
   const { mutate, isPending } = useSyncMutation(integration.id);
 
   const handleSync = () => {
@@ -120,27 +121,48 @@ export function DetailDrawer({ integration, onClose, isLoading = false }: Detail
             </div>
 
             <div>
-              <button
-                onClick={handleSync}
-                disabled={isPending}
-                style={{
-                  background: '#533afd',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: 4,
-                  padding: '8px 16px',
-                  fontSize: 14,
-                  fontWeight: 600,
-                  cursor: isPending ? 'not-allowed' : 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  opacity: isPending ? 0.7 : 1,
-                }}
-              >
-                {isPending && <MiniSpinner size={14} color="#ffffff" />}
-                {isPending ? 'Syncing...' : '↻ Sync Now'}
-              </button>
+              {integration.status === 'conflict' ? (
+                <button
+                  onClick={onResolveConflicts}
+                  style={{
+                    background: '#533afd',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: 4,
+                    padding: '8px 16px',
+                    fontSize: 14,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
+                  }}
+                >
+                  Resolve {integration.conflicts} Conflicts
+                </button>
+              ) : (
+                <button
+                  onClick={handleSync}
+                  disabled={isPending}
+                  style={{
+                    background: '#533afd',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: 4,
+                    padding: '8px 16px',
+                    fontSize: 14,
+                    fontWeight: 600,
+                    cursor: isPending ? 'not-allowed' : 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    opacity: isPending ? 0.7 : 1,
+                  }}
+                >
+                  {isPending && <MiniSpinner size={14} color="#ffffff" />}
+                  {isPending ? 'Syncing...' : '↻ Sync Now'}
+                </button>
+              )}
             </div>
           </>
         )}
