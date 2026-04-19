@@ -1,22 +1,25 @@
-import { useState } from 'react';
-import { cn } from '@/lib/utils';
-import type { Integration, ReviewItem } from '@/api/types';
+import type { DrawerErrorState, ReadonlyEventMeta, ReviewItem } from '@/api/types';
+import { fetchReadonlyEvent } from '@/api/sync';
+import { Toast } from '@/components/ui/toast';
+import { AuditLogPage } from '@/features/audit/AuditLogPage';
 import { DetailDrawer } from '@/features/detail/DetailDrawer';
 import { IntegrationsList } from '@/features/integrations/IntegrationsList';
 import { SyncReview } from '@/features/review/SyncReview';
-import { AuditLogPage } from '@/features/audit/AuditLogPage';
-import { Toast } from '@/components/shared/Toast';
+import { useToast } from '@/hooks/useToast';
+import { cn } from '@/lib/utils';
+import type { Integration } from '@/api/types';
+import { useState } from 'react';
 
 type View = 'dashboard' | 'audit' | 'review' | 'review-readonly';
 
 export default function App() {
   const [view, setView]                               = useState<View>('dashboard');
   const [selectedIntegration, setSelectedIntegration] = useState<Integration | null>(null);
-  const [drawerError, setDrawerError]                 = useState<{ code: number | string; msg: string } | null>(null);
+  const [drawerError, setDrawerError]                 = useState<DrawerErrorState>(null);
   const [reviewSource, setReviewSource]               = useState<string>('');
   const [reviewItems, setReviewItems]                 = useState<ReviewItem[]>([]);
-  const [readonlyMeta]                                = useState<{ title: string; ts: string; version: string; source: string } | null>(null);
-  const [toast, setToast]                             = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
+  const [readonlyMeta, setReadonlyMeta]               = useState<ReadonlyEventMeta | null>(null);
+  const { toast, showToast, hideToast }               = useToast();
 
   const openDrawer  = (integration: Integration) => { setSelectedIntegration(integration); setDrawerError(null); };
   const closeDrawer = ()                          => { setSelectedIntegration(null); setDrawerError(null); };
@@ -32,21 +35,24 @@ export default function App() {
   const handleApplyReview = (total: number) => {
     setReviewItems([]);
     setView('dashboard');
-    setToast({ msg: `${total} change${total !== 1 ? 's' : ''} applied from ${reviewSource}.`, type: 'success' });
+    showToast(`${total} change${total !== 1 ? 's' : ''} applied from ${reviewSource}.`, 'success');
   };
 
-  const handleOpenHistoryReview = (eventId: string) => {
-    // Will be wired properly in Plan 09-02
-    void eventId;
-    setView('review-readonly');
-  };
-
-  const handleResolveConflicts = () => {
-    if (!selectedIntegration) return;
-    setReviewSource(selectedIntegration.name);
-    setReviewItems([]);
-    setSelectedIntegration(null);
-    setView('review');
+  const handleOpenHistoryReview = async (eventId: string) => {
+    try {
+      const data = await fetchReadonlyEvent(eventId);
+      if (data) {
+        setReviewItems(data.items);
+        setReviewSource(data.source);
+        const { title, ts, version, source } = data;
+        setReadonlyMeta({ title, ts, version, source });
+        setView('review-readonly');
+      } else {
+        showToast('Cannot load readonly history data', 'error');
+      }
+    } catch {
+      showToast('Failed fetching history details', 'error');
+    }
   };
 
   // Full-page views (no nav)
@@ -61,7 +67,7 @@ export default function App() {
           onApply={handleApplyReview}
           onCancel={() => { setView('dashboard'); setReviewItems([]); }}
         />
-        {toast && <Toast msg={toast.msg} type={toast.type} onClose={() => setToast(null)} />}
+        {toast && <Toast msg={toast.msg} type={toast.type} onClose={hideToast} />}
       </>
     );
   }
@@ -84,7 +90,6 @@ export default function App() {
         <DetailDrawer
           integration={selectedIntegration}
           onClose={closeDrawer}
-          onResolveConflicts={handleResolveConflicts}
           onOpenHistoryReview={handleOpenHistoryReview}
           onReviewFromSync={handleReviewFromSync}
           drawerError={drawerError}
@@ -92,7 +97,7 @@ export default function App() {
         />
       )}
 
-      {toast && <Toast msg={toast.msg} type={toast.type} onClose={() => setToast(null)} />}
+      {toast && <Toast msg={toast.msg} type={toast.type} onClose={hideToast} />}
     </div>
   );
 }
