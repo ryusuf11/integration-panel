@@ -42,3 +42,38 @@ npm run dev
 - TailwindCSS
 - Vite
 - React Query for data fetching
+
+## Usage
+
+The application provides four main views accessible from the top navigation:
+
+**Integrations Dashboard** — The default view. Lists all connected integrations (Salesforce, HubSpot, Stripe) with their current sync status. Click any integration to open the detail drawer.
+
+**Detail Drawer** — Shows integration details, pending sync items, and sync history for a selected integration. From here you can trigger a sync review or open a past sync in read-only mode.
+
+**Sync Review** — A full-page view for reviewing incoming changes before they are applied. Each changed field is shown with its current and incoming value. Conflicts are highlighted for per-field resolution. Click **Apply** to commit the changes or **Cancel** to discard.
+
+**Audit Log** — A chronological log of all past sync operations. Click any entry to re-open it in read-only review mode.
+
+### Environment configuration
+
+Set the API base URL in `.env` before starting the application:
+
+```bash
+VITE_SYNC_API_URL=https://your-api-host.example.com
+```
+
+## Testing
+
+```bash
+# Unit tests
+npm run test
+
+# Unit tests (single run)
+npm run test:run
+
+# E2E tests (requires dev server running)
+npm run test:e2e
+```
+
+<!-- GSD:GENERATED -->
