@@ -1,4 +1,5 @@
 import { INTEGRATIONS_V2 } from '@/lib/mockData';
+
 import type { Integration } from './types';
 
 export function getIntegrations(): Promise<Integration[]> {

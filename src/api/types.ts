@@ -15,13 +15,18 @@ export interface Integration {
 export interface HistoryEvent {
   id: string;
   ts: string;
-  status: 'synced' | 'error' | 'conflict';
+  status: IntegrationStatus;
   label: string;
   version: string;
 }
 
-export type ReviewItemType = 'update' | 'conflict';
-export type Resolution = 'keep' | 'accept' | null;
+export type ReviewItemType = 'conflict' | 'update';
+
+export interface Resolution {
+  type: 'accept' | 'keep';
+  resolvedBy: string;
+  note: string;
+}
 
 export interface ReviewItem {
   id: string;
@@ -33,18 +38,16 @@ export interface ReviewItem {
   currentValue: string;
   newValue: string;
   source: string;
+  resolution: Resolution | null;
   selected?: boolean;
-  resolution?: Resolution;
-  warning?: string | null;
-  resolvedBy?: string;
-  note?: string;
+  warning?: string;
 }
 
 export interface AuditEvent {
   id: string;
   ts: string;
   integration: string;
-  status: 'synced' | 'error' | 'conflict';
+  status: IntegrationStatus;
   actor: string;
   summary: string;
   fields: string[];
@@ -62,25 +65,30 @@ export interface ReadonlyEvent {
 }
 
 export interface SyncApiData {
-  sync_approval: {
+  sync_approval?: {
     application_name: string;
-    changes: Array<{
+    changes: {
       id: string;
       field_name: string;
-      change_type: string;
       current_value: string;
       new_value: string;
-    }>;
+    }[];
   };
 }
 
 export type SimulateMode = 'live' | '200' | '400' | '500' | '502';
 
-export interface SyncError {
-  status: number;
-  message: string;
+export type SyncResult = { status: string; message: string };
+
+export type SyncError = { error: string; code: number };
+
+// DS2 aliases (Plan 09)
+export type ReadonlyEventMeta = Pick<ReadonlyEvent, 'title' | 'ts' | 'version' | 'source'>;
+
+export interface DrawerError {
+  code: number | 'NET';
+  msg: string;
 }
 
-export type SyncResult =
-  | { ok: true; data: { data: SyncApiData } }
-  | { ok: false; status: number; error?: string };
+export type DrawerErrorState = { code: number | string; msg: string } | null;
+

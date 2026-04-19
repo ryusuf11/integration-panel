@@ -1,9 +1,11 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { DetailDrawer } from '../DetailDrawer';
-import { INTEGRATIONS_V2 } from '@/lib/mockData';
-import { describe, it, expect } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
+import { describe, expect,it } from 'vitest';
+
+import { INTEGRATIONS_V2 } from '@/lib/mockData';
+
+import { DetailDrawer } from '../DetailDrawer';
 
 const queryClient = new QueryClient({
   defaultOptions: {

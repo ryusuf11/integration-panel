@@ -1,26 +1,26 @@
 # State: Sync Panel
 
 **Status:** In Progress
-**Current Phase:** 04 — Sync Detail + API Integration
+**Current Phase:** 05 — Conflict Resolution
 **Last Updated:** 2026-04-19T04:00:00Z
 
 ## Project Reference
 
 See: .planning/PROJECT.md
 **Core value:** An operator can review exactly what changed during a sync, resolve field-level conflicts with confidence, and audit trail shows what happened and why.
-**Current focus:** Phase 03 — Integrations List (ready to plan and execute).
+**Current focus:** Phase 06 — Sync History (ready to plan and execute).
 
 ## Current Position
 
 | Field | Value |
 |-------|-------|
 | Milestone | 1 |
-| Current Phase | 04 |
-| Phase Status | Todo |
-| Progress | 3 / 8 phases complete |
+| Current Phase | 05 |
+| Phase Status | Complete |
+| Progress | 5 / 8 phases complete |
 
 ```
-[███░░░░░░░] 38%
+[█████░░░░░░] 63%
 ```
 
 ## Phase Status
@@ -30,8 +30,8 @@ See: .planning/PROJECT.md
 | 1 | Project Setup | Complete | 3 |
 | 2 | Mock Data Layer | Complete | 2 |
 | 3 | Integrations List | Complete | 3 |
-| 4 | Sync Detail + API Integration | Todo | 3 |
-| 5 | Conflict Resolution | Todo | 2 |
+| 4 | Sync Detail + API Integration | Complete | 3 |
+| 5 | Conflict Resolution | Complete | 2 |
 | 6 | Sync History | Todo | 3 |
 | 7 | Docker + Polish | Todo | 3 |
 | 8 | Refactor | Todo | 1 |
@@ -40,10 +40,10 @@ See: .planning/PROJECT.md
 
 | Metric | Value |
 |--------|-------|
-| Phases complete | 3 / 8 |
+| Phases complete | 5 / 8 |
 | Requirements mapped | 37 / 37 |
 | Plans written | 20 |
-| Plans complete | 9 |
+| Plans complete | 20 |
 
 
 ## Accumulated Context
@@ -71,6 +71,12 @@ See: .planning/PROJECT.md
 
 ## Session Continuity
 
-**Last session:** Executed 03-03-PLAN.md (Validation). Fixed import sort violations, setState-in-effect lint error, and deprecated tsconfig option. tsc and eslint both exit 0.
-**Stopped at:** 03-03 complete. Phase 03 complete. Next: Phase 04.
-**Resume file:** .planning/phases/04-sync-detail/04-01-PLAN.md
+Last session: 2026-04-19
+Stopped at: Session resumed, proceeding to user selection
+Resume file: .planning/phases/04-sync-detail-api-integration/04-01-PLAN.md
+d
+
+## Roadmap Evolution
+
+- Phase 9 added: Claude Design UI (DS2 palette, AppNav tabs, SyncReview page, AuditLog)
+- Phase 10 added: Tailwind Migration (inline style elimination, cn() utility, CODING_STANDARDS.md)

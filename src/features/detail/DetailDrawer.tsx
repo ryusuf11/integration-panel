@@ -1,20 +1,28 @@
+import { useState } from 'react';
 import type { Integration } from '@/api/types';
 import { MiniSpinner } from '@/components/MiniSpinner';
 import { useSyncMutation } from '@/hooks/useSyncMutation';
 import { T } from '@/lib/tokens';
+import { DemoModePills } from './DemoModePills';
+import type { SimulateMode } from './DemoModePills';
 
 interface DetailDrawerProps {
   integration: Integration;
   onClose: () => void;
   onResolveConflicts?: () => void;
+  onOpenHistoryReview?: (eventId: string) => void;
+  onReviewFromSync?: (items: import('@/api/types').ReviewItem[], source: string) => void;
+  drawerError?: { code: number | string; msg: string } | null;
+  onSetDrawerError?: (err: { code: number | string; msg: string } | null) => void;
   isLoading?: boolean;
 }
 
 export function DetailDrawer({ integration, onClose, onResolveConflicts, isLoading = false }: DetailDrawerProps) {
+  const [simulateMode, setSimulateMode] = useState<SimulateMode>('live');
   const { mutate, isPending } = useSyncMutation(integration.id);
 
   const handleSync = () => {
-    mutate({ mode: 'success' });
+    mutate({ mode: simulateMode });
   };
 
   return (
@@ -72,6 +80,8 @@ export function DetailDrawer({ integration, onClose, onResolveConflicts, isLoadi
           >
             ← Back to Integrations
           </button>
+          
+          <DemoModePills value={simulateMode} onChange={setSimulateMode} />
         </div>
 
         {isLoading ? (

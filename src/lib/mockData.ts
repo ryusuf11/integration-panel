@@ -4,17 +4,6 @@ import type {
   Integration,
   ReadonlyEvent,
   ReviewItem,
-  SyncApiData
-} from '@/api/types';
-
-export type {
-  AuditEvent,
-  HistoryEvent,
-  Integration,
-  IntegrationStatus,
-  ReadonlyEvent,
-  Resolution,
-  ReviewItem,
   SyncApiData,
 } from '@/api/types';
 

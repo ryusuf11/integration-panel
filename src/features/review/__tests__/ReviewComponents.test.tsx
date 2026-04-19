@@ -1,7 +1,8 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
-import { UpdateRow } from '../UpdateRow';
+import { fireEvent,render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+
 import { ConflictRow } from '../ConflictRow';
+import { UpdateRow } from '../UpdateRow';
 
 describe('Review Row Components', () => {
   describe('UpdateRow', () => {

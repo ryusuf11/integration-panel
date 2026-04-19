@@ -1,6 +1,14 @@
 import React from 'react';
 
-export function ConflictRow({ item, readonly, onResolve, source }: any) {
+import type { ReviewItem } from '@/api/types';
+
+interface ConflictRowProps {
+  item: ReviewItem;
+  onResolve?: (id: string, resolution: 'keep' | 'accept') => void;
+  source: string;
+}
+
+export function ConflictRow({ item, onResolve, source }: ConflictRowProps) {
   return (
     <div>
       <span>{item.label}</span>
