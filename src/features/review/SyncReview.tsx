@@ -51,7 +51,7 @@ export function SyncReview({
         onCancel={onCancel}
       />
 
-      <div className="max-w-[800px] mx-auto px-6 py-8 flex flex-col gap-10">
+      <div className="app-container py-8 flex flex-col gap-10">
         {/* Header (Hero section) is part of ReviewHeader */}
 
         {/* Empty state */}
@@ -116,10 +116,10 @@ export function SyncReview({
 
         {/* Apply bar (bottom) */}
         {!readonly && items.length > 0 && (
-          <div className="border-t border-border pt-6 flex items-center justify-between">
+          <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <button
               onClick={onCancel}
-              className="text-[13px] text-body font-medium border-none bg-transparent cursor-pointer hover:text-navy transition-colors"
+              className="text-[13px] text-body font-medium border-none bg-transparent cursor-pointer hover:text-navy transition-colors order-2 sm:order-1"
             >
               Cancel
             </button>
@@ -127,7 +127,7 @@ export function SyncReview({
               onClick={() => onApply(totalToApply)}
               disabled={!canApply || isApplying}
               className={cn(
-                'text-[14px] font-semibold px-8 py-3 rounded-md border-none transition-all flex items-center gap-2',
+                'text-[14px] font-semibold px-8 py-3 rounded-md border-none transition-all flex items-center justify-center gap-2 w-full sm:w-auto order-1 sm:order-2',
                 canApply && !isApplying
                   ? 'bg-primary text-white cursor-pointer hover:bg-primary-hover shadow-[0_4px_14px_rgba(83,58,253,0.3)] hover:-translate-y-[1px]'
                   : 'bg-background border border-border text-muted cursor-not-allowed'

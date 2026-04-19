@@ -24,7 +24,7 @@ export function IntegrationsList({ onSelect }: IntegrationsListProps) {
 
   return (
     <div className="min-h-screen bg-background font-sans">
-      <div className="max-w-[880px] mx-auto px-6 py-10">
+      <div className="app-container py-10">
         {/* Page title */}
         <div className="mb-7">
           <h1 className="text-[22px] font-bold text-navy m-0 tracking-[-0.03em]">Integrations</h1>
@@ -35,9 +35,9 @@ export function IntegrationsList({ onSelect }: IntegrationsListProps) {
 
         {/* Attention banner */}
         {needsAttention.length > 0 && (
-          <div className="bg-warning-bg border border-warning-border rounded-md px-[18px] py-[14px] mb-7 flex items-center justify-between gap-3">
-            <div className="flex gap-[10px] items-center">
-              <span className="text-base">⚠️</span>
+          <div className="bg-warning-bg border border-warning-border rounded-md px-[18px] py-[14px] mb-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex gap-[10px] items-start sm:items-center">
+              <span className="text-base shrink-0">⚠️</span>
               <div>
                 <div className="text-[13px] font-semibold text-navy">
                   {needsAttention.length} integration{needsAttention.length > 1 ? 's' : ''} need
@@ -51,7 +51,7 @@ export function IntegrationsList({ onSelect }: IntegrationsListProps) {
             </div>
             <button
               onClick={() => onSelect(needsAttention[0])}
-              className="text-xs font-medium px-[14px] py-1.5 rounded-sm cursor-pointer bg-white text-label border border-border hover:bg-background transition-colors"
+              className="text-xs font-medium px-[14px] py-1.5 rounded-sm cursor-pointer bg-white text-label border border-border hover:bg-background transition-colors w-full sm:w-auto"
             >
               Review now →
             </button>

@@ -51,7 +51,7 @@ function ReadonlyReviewComponent() {
       readonly={true}
       readonlyMeta={readonlyMeta}
       onApply={(total) => state.handleApplyReview(total, source)}
-      onCancel={state.cancelReview}
+      onCancel={() => navigate({ to: '/audit' })}
     />
   )
 }

@@ -40,7 +40,7 @@ export function ConflictCard({ item, readonly, onResolve }: ConflictCardProps) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ValueCard
           label="Your System"
           value={item.currentValue}

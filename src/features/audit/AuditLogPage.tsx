@@ -76,7 +76,7 @@ export function AuditLogPage({ onBack, onOpenReview }: AuditLogPageProps) {
 
   return (
     <div className="min-h-screen bg-background font-sans">
-      <div className="max-w-[800px] mx-auto py-9 px-6">
+      <div className="app-container py-9">
         {/* Page header */}
         <div className="flex items-center gap-2.5 mb-1.5">
           <button
@@ -95,15 +95,15 @@ export function AuditLogPage({ onBack, onOpenReview }: AuditLogPageProps) {
 
         <>
           {/* Filters */}
-          <div className="flex flex-wrap items-center gap-2.5 mb-5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
             {/* Status tabs */}
-            <div className="flex gap-1 bg-white border border-border rounded-sm p-[3px]">
+            <div className="flex gap-1 bg-white border border-border rounded-sm p-[3px] overflow-x-auto no-scrollbar">
               {(['all', 'synced', 'conflict', 'error'] as const).map((f) => (
                 <button
                   key={f}
                   onClick={() => setStatusFilter(f)}
                   className={cn(
-                    'font-sans text-xs font-medium px-3 py-1 rounded-[4px] border-none cursor-pointer capitalize transition-all duration-150',
+                    'font-sans text-xs font-medium px-3 py-1 rounded-[4px] border-none cursor-pointer capitalize transition-all duration-150 whitespace-nowrap',
                     statusFilter === f
                       ? 'bg-navy text-white'
                       : 'bg-transparent text-body hover:bg-black/5',
@@ -118,7 +118,7 @@ export function AuditLogPage({ onBack, onOpenReview }: AuditLogPageProps) {
             <select
               value={integrationFilter}
               onChange={(e) => setIntegrationFilter(e.target.value)}
-              className="font-sans text-xs text-label border border-border rounded-sm py-1.5 px-2.5 bg-white cursor-pointer outline-none hover:border-border-hover transition-colors"
+              className="font-sans text-xs text-label border border-border rounded-sm py-1.5 px-2.5 bg-white cursor-pointer outline-none hover:border-border-hover transition-colors w-full sm:w-auto"
             >
               {integrations.map((i) => (
                 <option key={i} value={i}>
@@ -127,7 +127,7 @@ export function AuditLogPage({ onBack, onOpenReview }: AuditLogPageProps) {
               ))}
             </select>
 
-            <span className="text-xs text-muted ml-auto">
+            <span className="text-xs text-muted sm:ml-auto">
               {filtered.length} event{filtered.length !== 1 ? 's' : ''}
             </span>
           </div>
@@ -167,7 +167,7 @@ export function AuditLogPage({ onBack, onOpenReview }: AuditLogPageProps) {
                     <div
                       onClick={() => setExpanded(isOpen ? null : event.id)}
                       className={cn(
-                        'px-4 py-3 cursor-pointer flex items-start gap-3 transition-colors',
+                        'px-4 py-3 cursor-pointer flex flex-col md:flex-row md:items-start gap-3 transition-colors',
                         isOpen ? 'bg-[#fafbff]' : 'bg-white hover:bg-background',
                       )}
                     >
@@ -193,7 +193,7 @@ export function AuditLogPage({ onBack, onOpenReview }: AuditLogPageProps) {
                           )}
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center justify-between md:justify-end gap-2 md:shrink-0 mt-2 md:mt-0 pt-2 md:pt-0 border-t md:border-t-0 border-border/50">
                         <span
                           className={cn(
                             'text-[11px] font-medium px-2 py-0.5 rounded-[20px] border',
@@ -204,20 +204,22 @@ export function AuditLogPage({ onBack, onOpenReview }: AuditLogPageProps) {
                         >
                           {sc.label}
                         </span>
-                        {hasReview && (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              onOpenReview(event.id)
-                            }}
-                            className="font-sans text-[11px] font-medium text-primary bg-primary-light border border-primary-border rounded-sm px-2 py-0.5 cursor-pointer whitespace-nowrap hover:bg-primary hover:text-white transition-colors"
-                          >
-                            View changes →
-                          </button>
-                        )}
-                        <span className="text-xs text-muted w-3 text-center">
-                          {isOpen ? '▲' : '▼'}
-                        </span>
+                        <div className="flex items-center gap-3">
+                          {hasReview && (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                onOpenReview(event.id)
+                              }}
+                              className="font-sans text-[11px] font-medium text-primary bg-primary-light border border-primary-border rounded-sm px-2 py-0.5 cursor-pointer whitespace-nowrap hover:bg-primary hover:text-white transition-colors"
+                            >
+                              View changes →
+                            </button>
+                          )}
+                          <span className="text-xs text-muted w-3 text-center">
+                            {isOpen ? '▲' : '▼'}
+                          </span>
+                        </div>
                       </div>
                     </div>
 

@@ -111,6 +111,9 @@
 }
 
 @layer utilities {
+  .app-container {
+    @apply max-w-[880px] mx-auto px-4 md:px-6;
+  }
   .animate-v2-pulse {
     animation: v2-pulse 1.4s ease-in-out infinite;
   }

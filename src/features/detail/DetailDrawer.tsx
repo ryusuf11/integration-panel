@@ -48,12 +48,12 @@ export function DetailDrawer({
       {/* Drawer Panel */}
       <div
         className={cn(
-          'fixed right-0 top-0 z-[201] w-[480px] h-screen bg-white border-l border-border shadow-lg',
+          'fixed right-0 top-0 z-[201] w-full md:w-[480px] h-screen bg-white border-l border-border shadow-lg',
           'flex flex-col overflow-y-auto animate-v2-slidein',
         )}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+        <div className="flex items-center justify-between px-4 md:px-6 py-4 border-b border-border">
           <button
             onClick={onClose}
             className="text-[13px] font-medium text-primary border-none bg-transparent cursor-pointer flex items-center gap-1.5 hover:opacity-70 transition-opacity"
@@ -63,7 +63,7 @@ export function DetailDrawer({
           </button>
         </div>
 
-        <div className="flex-1 flex flex-col gap-6 px-6 py-6">
+        <div className="flex-1 flex flex-col gap-6 px-4 md:px-6 py-6">
           {isLoading ? (
             <SkeletonLoader />
           ) : (
