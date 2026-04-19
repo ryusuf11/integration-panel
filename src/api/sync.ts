@@ -1,12 +1,16 @@
-import { INTEGRATIONS_V2 } from '@/lib/mockData';
+export type SyncMode = 'success' | 'error' | 'conflict';
 
-import type { Integration } from './types';
-
-export function getIntegrations(): Promise<Integration[]> {
+export function fetchSync(integrationId: string, mode: SyncMode = 'success'): Promise<{ status: string; message: string }> {
   const delay = 500 + Math.floor(Math.random() * 300);
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     setTimeout(() => {
-      resolve([...INTEGRATIONS_V2]);
+      if (mode === 'error') {
+        reject(new Error('Sync failed'));
+      } else if (mode === 'conflict') {
+        resolve({ status: 'conflict', message: 'Conflicts detected' });
+      } else {
+        resolve({ status: 'success', message: 'Sync complete' });
+      }
     }, delay);
   });
 }
