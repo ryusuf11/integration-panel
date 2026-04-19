@@ -1,12 +1,18 @@
 import { useState } from 'react';
 
-import type { Integration } from '@/api/types';
-import { IntegrationsList } from '@/features/integrations/IntegrationsList';
+import type { Integration, ReviewItem } from '@/api/types';
 import { DetailDrawer } from '@/features/detail/DetailDrawer';
+import { IntegrationsList } from '@/features/integrations/IntegrationsList';
+import { ConflictRow } from '@/features/review/ConflictRow';
+import { CONFLICTS_V2, INTEGRATIONS_V2 } from '@/lib/mockData';
 import { T } from '@/lib/tokens';
 
 export default function App() {
   const [selectedIntegration, setSelectedIntegration] = useState<Integration | null>(null);
+  const [view, setView] = useState<'dashboard' | 'review'>('dashboard');
+  const [reviewSource, setReviewSource] = useState<string>('');
+  const [reviewItems, setReviewItems] = useState<ReviewItem[]>([]);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const handleSelect = (integration: Integration) => {
     setSelectedIntegration(integration);
@@ -14,6 +20,26 @@ export default function App() {
 
   const handleCloseDetail = () => {
     setSelectedIntegration(null);
+  };
+
+  const handleResolveConflicts = () => {
+    if (!selectedIntegration) return;
+    setReviewSource(selectedIntegration.name);
+    setReviewItems(CONFLICTS_V2);
+    setSelectedIntegration(null);
+    setView('review');
+  };
+
+  const handleApplyReview = () => {
+    // Mock updating the status
+    const target = INTEGRATIONS_V2.find(i => i.name === reviewSource);
+    if (target) {
+      target.status = 'synced';
+      target.conflicts = 0;
+    }
+    setView('dashboard');
+    setToastMessage('Conflicts resolved successfully');
+    setTimeout(() => setToastMessage(null), 3000);
   };
 
   return (
@@ -73,12 +99,51 @@ export default function App() {
         </div>
       </nav>
 
-      <main>
-        <IntegrationsList onSelect={handleSelect} />
-      </main>
+      {toastMessage && (
+        <div style={{ position: 'fixed', top: 60, right: 24, background: '#10b981', color: 'white', padding: '12px 24px', borderRadius: 8, zIndex: 1000, fontWeight: 600 }}>
+          {toastMessage}
+        </div>
+      )}
+
+      {view === 'dashboard' && (
+        <main>
+          <IntegrationsList onSelect={handleSelect} />
+        </main>
+      )}
+
+      {view === 'review' && (
+        <main style={{ padding: '24px', maxWidth: 800, margin: '0 auto' }}>
+          <h2>Review Conflicts: {reviewSource}</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {reviewItems.map(item => (
+              <ConflictRow key={item.id} item={item} source={reviewSource} />
+            ))}
+          </div>
+          <div style={{ marginTop: 24 }}>
+            <button
+              onClick={handleApplyReview}
+              style={{
+                background: '#533afd',
+                color: 'white',
+                border: 'none',
+                padding: '12px 24px',
+                borderRadius: 4,
+                cursor: 'pointer',
+                fontWeight: 600,
+              }}
+            >
+              Apply {reviewItems.length} changes
+            </button>
+          </div>
+        </main>
+      )}
 
       {selectedIntegration && (
-        <DetailDrawer integration={selectedIntegration} onClose={handleCloseDetail} />
+        <DetailDrawer
+          integration={selectedIntegration}
+          onClose={handleCloseDetail}
+          onResolveConflicts={handleResolveConflicts}
+        />
       )}
     </div>
   );
