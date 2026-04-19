@@ -1,4 +1,5 @@
 export type IntegrationStatus = 'synced' | 'syncing' | 'conflict' | 'error';
+export type AppView = 'dashboard' | 'audit' | 'review' | 'review-readonly';
 
 export interface Integration {
   id: string;
@@ -20,7 +21,7 @@ export interface HistoryEvent {
   version: string;
 }
 
-export type ReviewItemType = 'conflict' | 'update';
+export type ReviewItemType = 'conflict' | 'update' | 'add' | 'delete';
 
 export interface Resolution {
   type: 'accept' | 'keep';
@@ -78,13 +79,8 @@ export interface SyncApiData {
   };
 }
 
-export type SimulateMode = 'live' | '200' | '400' | '500' | '502';
+export type SyncChange = NonNullable<SyncApiData['sync_approval']>['changes'][number];
 
-export type SyncResult = { status: string; message: string };
-
-export type SyncError = { error: string; code: number };
-
-// DS2 aliases (Plan 09)
 export type ReadonlyEventMeta = Pick<ReadonlyEvent, 'title' | 'ts' | 'version' | 'source'>;
 
 export interface DrawerError {
@@ -92,5 +88,4 @@ export interface DrawerError {
   msg: string;
 }
 
-export type DrawerErrorState = { code: number | string; msg: string } | null;
-
+export type DrawerErrorState = DrawerError | null;
