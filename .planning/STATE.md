@@ -76,11 +76,12 @@ See: .planning/PROJECT.md
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 260419-bv9 | Code cleanup: UI/logic/API separation, type deduplication, useToast hook | 2026-04-19 | 52a5c2d | [260419-bv9-code-cleanup](.planning/quick/260419-bv9-code-cleanup/) |
+| 260419-fiv | App.tsx refactor: extract AppNav + useAppState hook, slim to 67 lines | 2026-04-19 | d123e85 | [260419-fiv-app-refactor](.planning/quick/260419-fiv-app-refactor/) |
 
 ## Session Continuity
 
 Last session: 2026-04-19
-Stopped at: Completed quick task 260419-bv9 — code cleanup
+Stopped at: Completed quick task 260419-fiv — App.tsx clean code refactor
 
 ## Roadmap Evolution
 
