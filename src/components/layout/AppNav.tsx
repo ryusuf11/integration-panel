@@ -28,7 +28,7 @@ export function AppNav({
               <path d="M1.5 6.5h10M6.5 1.5l5 5-5 5" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
-          <span className="text-sm font-bold text-navy tracking-[-0.02em] hidden sm:inline">portier</span>
+          <span className="text-sm font-bold text-navy tracking-[-0.02em] hidden sm:inline">Integration Panel</span>
         </div>
 
         {/* Nav tabs */}

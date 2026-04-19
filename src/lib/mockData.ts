@@ -64,9 +64,9 @@ export const INTEGRATIONS_V2: Integration[] = [
     errorMsg: 'Server unreachable. Check connection.',
   },
   {
-    id: 'notion',
-    name: 'Notion',
-    category: 'Productivity',
+    id: 'zendesk',
+    name: 'Zendesk',
+    category: 'Customer Support',
     status: 'synced',
     conflicts: 0,
     lastSync: '1 hr ago',
@@ -156,12 +156,12 @@ export const HISTORY_V2: Record<string, HistoryEvent[]> = {
     },
   ],
   stripe: [],
-  notion: [
+  zendesk: [
     {
-      id: 'n1',
+      id: 'z1',
       ts: 'Today, 8:55 AM',
       status: 'synced',
-      label: '6 pages exported',
+      label: '6 tickets resolved',
       version: 'v0.45',
     },
   ],
@@ -667,11 +667,11 @@ export const ALL_EVENTS: AuditEvent[] = [
   {
     id: 'e11',
     ts: 'Yesterday, 8:55 AM',
-    integration: 'Notion',
+    integration: 'Zendesk',
     status: 'synced',
     actor: 'auto',
-    summary: '6 pages exported',
-    fields: ['page.title', 'page.content'],
+    summary: '6 tickets resolved automatically',
+    fields: ['ticket.title', 'ticket.status'],
     version: 'v0.45',
   },
   {

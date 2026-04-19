@@ -6,7 +6,7 @@ const COLOR_MAP: Record<string, string> = {
   HubSpot:    '#FF7A59',
   Stripe:     '#635BFF',
   Slack:      '#4A154B',
-  Notion:     '#191919',
+  Zendesk:    '#03363D',
   Intercom:   '#1F8DED',
 };
 

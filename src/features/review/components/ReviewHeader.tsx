@@ -28,15 +28,21 @@ export function ReviewHeader({
   return (
     <>
       {/* Top bar sticky */}
-      <div className="sticky top-0 z-50 bg-white border-b border-border px-6 h-[52px] flex items-center justify-between shadow-[0_4px_16px_rgba(53,49,253,0.04)]">
-        <button
-          onClick={onCancel}
-          className="text-[13px] font-medium text-primary border-none bg-transparent cursor-pointer flex items-center gap-1.5 hover:opacity-70 transition-opacity"
-        >
-          ← {readonly ? 'Close' : 'Back'}
-        </button>
-        <div className="text-[13px] font-semibold text-navy">
-          {readonly ? readonlyMeta?.title ?? 'Historical Snapshot' : `${source} — review changes`}
+      <div className="sticky top-0 z-50 bg-white border-b border-border px-4 sm:px-6 h-[52px] flex items-center justify-between shadow-[0_4px_16px_rgba(53,49,253,0.04)]">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={onCancel}
+            className="text-[13px] font-medium text-primary border-none bg-transparent cursor-pointer flex items-center gap-1.5 hover:opacity-70 transition-opacity"
+          >
+            ← {readonly ? 'Close' : <span className="hidden sm:inline">Back</span>}
+          </button>
+          <div className="text-[13px] font-semibold text-navy truncate px-2">
+            {readonly ? (readonlyMeta?.title ?? 'Historical Snapshot') : (
+              <>
+                {source}<span className="hidden sm:inline"> — review changes</span>
+              </>
+            )}
+          </div>
         </div>
         <div className="flex gap-2">
           {!readonly && (
@@ -44,7 +50,7 @@ export function ReviewHeader({
               onClick={() => onApply(totalToApply)}
               disabled={!canApply || isApplying}
               className={cn(
-                'text-[13px] font-semibold px-4 py-1.5 rounded-sm border-none transition-all cursor-pointer flex items-center gap-2',
+                'text-[13px] font-semibold px-3 sm:px-4 py-1 sm:py-1.5 rounded-sm border-none transition-all cursor-pointer flex items-center gap-2',
                 canApply && !isApplying
                   ? 'bg-primary text-white hover:bg-primary-hover shadow-[0_2px_8px_rgba(83,58,253,0.25)]'
                   : 'bg-background text-muted cursor-not-allowed border border-border'
@@ -64,11 +70,11 @@ export function ReviewHeader({
       </div>
 
       {/* Hero Header */}
-      <div className="max-w-[800px] mx-auto px-6 py-8 flex flex-col gap-10">
+      <div className="app-container py-6 sm:py-8 flex flex-col gap-6 sm:gap-10">
 
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-[24px] font-bold text-navy tracking-[-0.025em] m-0">
+          <h1 className="text-xl sm:text-[24px] font-bold text-navy tracking-[-0.025em] m-0">
             {readonly ? readonlyMeta?.title ?? 'Sync Review' : `Review: ${source}`}
           </h1>
           {readonly && readonlyMeta && (
