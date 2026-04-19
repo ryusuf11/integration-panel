@@ -1,34 +1,32 @@
-import { cn } from '@/lib/utils';
-import type { Integration } from '@/api/types';
-import { StatusPill } from '@/components/shared/StatusPill';
-import { IntLogo } from '@/components/shared/IntLogo';
-import { useIntegrations } from '@/hooks/useIntegrations';
+import type { Integration } from '@/api/types'
+import { IntLogo } from '@/components/ui/int-logo'
+import { MiniSpinner } from '@/components/ui/mini-spinner'
+import { StatusPill } from '@/components/ui/status-pill'
+import { useIntegrations } from '@/hooks/useIntegrations'
+import { cn } from '@/lib/utils'
 
 interface IntegrationsListProps {
-  onSelect: (integration: Integration) => void;
+  onSelect: (integration: Integration) => void
 }
 
 export function IntegrationsList({ onSelect }: IntegrationsListProps) {
-  const { data: integrations = [], isLoading } = useIntegrations();
-  const needsAttention = integrations.filter(i => i.status === 'conflict' || i.status === 'error');
+  const { data: integrations = [], isLoading } = useIntegrations()
+  const needsAttention = integrations.filter((i) => i.status === 'conflict' || i.status === 'error')
 
   if (isLoading) {
     return (
       <div className="flex justify-center py-20">
         <MiniSpinner />
       </div>
-    );
+    )
   }
 
   return (
     <div className="min-h-screen bg-background font-sans">
       <div className="max-w-[880px] mx-auto px-6 py-10">
-
         {/* Page title */}
         <div className="mb-7">
-          <h1 className="text-[22px] font-bold text-navy m-0 tracking-[-0.03em]">
-            Integrations
-          </h1>
+          <h1 className="text-[22px] font-bold text-navy m-0 tracking-[-0.03em]">Integrations</h1>
           <p className="text-sm text-body mt-1">
             {integrations.length} connected services · last checked just now
           </p>
@@ -41,10 +39,12 @@ export function IntegrationsList({ onSelect }: IntegrationsListProps) {
               <span className="text-base">⚠️</span>
               <div>
                 <div className="text-[13px] font-semibold text-navy">
-                  {needsAttention.length} integration{needsAttention.length > 1 ? 's' : ''} need{needsAttention.length === 1 ? 's' : ''} your attention
+                  {needsAttention.length} integration{needsAttention.length > 1 ? 's' : ''} need
+                  {needsAttention.length === 1 ? 's' : ''} your attention
                 </div>
                 <div className="text-xs text-label mt-[1px]">
-                  {needsAttention.map(i => i.name).join(' and ')} {needsAttention.length === 1 ? 'has' : 'have'} issues that may affect your data.
+                  {needsAttention.map((i) => i.name).join(' and ')}{' '}
+                  {needsAttention.length === 1 ? 'has' : 'have'} issues that may affect your data.
                 </div>
               </div>
             </div>
@@ -58,8 +58,8 @@ export function IntegrationsList({ onSelect }: IntegrationsListProps) {
         )}
 
         {/* Card grid */}
-        <div className="grid gap-[14px]" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
-          {integrations.map(i => (
+        <div className="grid grid-cols-integration-grid gap-[14px]">
+          {integrations.map((i) => (
             <IntegrationCard key={i.id} integration={i} onClick={() => onSelect(i)} />
           ))}
         </div>
@@ -71,10 +71,16 @@ export function IntegrationsList({ onSelect }: IntegrationsListProps) {
         )}
       </div>
     </div>
-  );
+  )
 }
 
-function IntegrationCard({ integration: i, onClick }: { integration: Integration; onClick: () => void }) {
+function IntegrationCard({
+  integration: i,
+  onClick,
+}: {
+  integration: Integration
+  onClick: () => void
+}) {
   return (
     <div
       onClick={onClick}
@@ -82,7 +88,7 @@ function IntegrationCard({ integration: i, onClick }: { integration: Integration
       className={cn(
         'bg-white rounded-lg cursor-pointer p-5 transition-all duration-150 ease-in-out',
         'border border-border shadow-xs',
-        'hover:border-border-hover hover:shadow-md hover:-translate-y-px'
+        'hover:border-border-hover hover:shadow-md hover:-translate-y-px',
       )}
     >
       <div className="flex items-start justify-between mb-[14px]">
@@ -98,33 +104,14 @@ function IntegrationCard({ integration: i, onClick }: { integration: Integration
           {i.conflicts} field{i.conflicts !== 1 ? 's' : ''} need your decision
         </div>
       )}
-      {i.status === 'error' && (
-        <div className="text-xs text-error font-medium">{i.errorMsg}</div>
-      )}
+      {i.status === 'error' && <div className="text-xs text-error font-medium">{i.errorMsg}</div>}
       {i.status === 'syncing' && (
         <div className="text-xs text-syncing flex items-center gap-[5px]">
           <MiniSpinner size={11} />
           Syncing now…
         </div>
       )}
-      {i.status === 'synced' && (
-        <div className="text-xs text-body">Last synced {i.lastSync}</div>
-      )}
+      {i.status === 'synced' && <div className="text-xs text-body">Last synced {i.lastSync}</div>}
     </div>
-  );
-}
-
-function MiniSpinner({ size = 18 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      className="shrink-0 animate-spin"
-    >
-      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeOpacity="0.25" strokeWidth="3" />
-      <path d="M12 2a10 10 0 0110 10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
+  )
 }

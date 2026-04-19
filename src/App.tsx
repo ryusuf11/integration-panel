@@ -38,7 +38,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background font-sans">
-      <AppNav activeView={nav.view} onDashboard={nav.navigateToDashboard} onAudit={nav.navigateToAudit} />
+      <AppNav
+        activeView={nav.view}
+        onDashboard={nav.navigateToDashboard}
+        onAudit={nav.navigateToAudit}
+      />
 
       {nav.view === 'dashboard' && (
         <main>
@@ -47,7 +51,10 @@ export default function App() {
       )}
 
       {nav.view === 'audit' && (
-        <AuditLogPage onBack={nav.navigateToDashboard} onOpenReview={state.handleOpenHistoryReview} />
+        <AuditLogPage
+          onBack={nav.navigateToDashboard}
+          onOpenReview={state.handleOpenHistoryReview}
+        />
       )}
 
       {nav.selectedIntegration && (

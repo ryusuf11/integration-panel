@@ -1,0 +1,95 @@
+import type { ReadonlyEventMeta } from '@/api/types';
+import { cn } from '@/lib/utils';
+
+interface ReviewHeaderProps {
+  source: string;
+  readonly?: boolean;
+  readonlyMeta?: ReadonlyEventMeta;
+  unresolvedCount: number;
+  totalToApply: number;
+  canApply: boolean;
+  onApply: (total: number) => void;
+  onCancel: () => void;
+}
+
+export function ReviewHeader({
+  source,
+  readonly,
+  readonlyMeta,
+  unresolvedCount,
+  totalToApply,
+  canApply,
+  onApply,
+  onCancel,
+}: ReviewHeaderProps) {
+  return (
+    <>
+      {/* Top bar sticky */}
+      <div className="sticky top-0 z-50 bg-white border-b border-border px-6 h-[52px] flex items-center justify-between shadow-[0_4px_16px_rgba(53,49,253,0.04)]">
+        <button
+          onClick={onCancel}
+          className="text-[13px] font-medium text-primary border-none bg-transparent cursor-pointer flex items-center gap-1.5 hover:opacity-70 transition-opacity"
+        >
+          ← {readonly ? 'Close' : 'Back'}
+        </button>
+        <div className="text-[13px] font-semibold text-navy">
+          {readonly ? readonlyMeta?.title ?? 'Historical Snapshot' : `${source} — review changes`}
+        </div>
+        <div className="flex gap-2">
+          {!readonly && (
+            <button
+              onClick={() => onApply(totalToApply)}
+              disabled={!canApply}
+              className={cn(
+                'text-[13px] font-semibold px-4 py-1.5 rounded-sm border-none transition-all cursor-pointer',
+                canApply
+                  ? 'bg-primary text-white hover:bg-primary-hover shadow-[0_2px_8px_rgba(83,58,253,0.25)]'
+                  : 'bg-background text-muted cursor-not-allowed border border-border'
+              )}
+            >
+              Apply {totalToApply > 0 ? `${totalToApply} change${totalToApply !== 1 ? 's' : ''}` : 'changes'}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Hero Header */}
+      <div className="max-w-[800px] mx-auto px-6 py-8 flex flex-col gap-10">
+
+      <div className="flex items-start justify-between">
+        <div>
+          <h1 className="text-[24px] font-bold text-navy tracking-[-0.025em] m-0">
+            {readonly ? readonlyMeta?.title ?? 'Sync Review' : `Review: ${source}`}
+          </h1>
+          {readonly && readonlyMeta && (
+            <div className="mt-2 text-[13px] text-muted flex items-center gap-3">
+              <span className="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                {readonlyMeta.ts}
+              </span>
+              <span>·</span>
+              <span className="font-mono text-xs bg-muted/10 px-1.5 py-0.5 rounded">{readonlyMeta.version}</span>
+            </div>
+          )}
+          {!readonly && (
+            <p className="text-sm text-body mt-2 max-w-[500px]">
+              {unresolvedCount > 0
+                ? `${unresolvedCount} conflict${unresolvedCount !== 1 ? 's' : ''} requires manual intervention.`
+                : 'Review the chronological changes detected from the payload and apply them to your database.'}
+            </p>
+          )}
+        </div>
+        
+        {readonly && (
+          <div className="px-3 py-1.5 text-xs font-semibold text-primary bg-primary-light border border-primary/20 rounded-md shadow-sm">
+            Read-Only
+          </div>
+        )}
+      </div>
+      </div>
+    </>
+  );
+}

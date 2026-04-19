@@ -1,24 +1,24 @@
-import type { DrawerErrorState, Integration, ReviewItem } from '@/api/types';
-import { MiniSpinner } from '@/components/ui/mini-spinner';
-import { RefreshCw } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import type { DrawerErrorState, Integration, ReviewItem } from '@/api/types'
+import { MiniSpinner } from '@/components/ui/mini-spinner'
+import { RefreshCw } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
-import { ConflictCallout } from './components/ConflictCallout';
-import { DetailHeader } from './components/DetailHeader';
-import { DetailMetaGrid } from './components/DetailMetaGrid';
-import { ErrorBanner } from './components/ErrorBanner';
-import { HistorySection } from './components/HistorySection';
-import { SkeletonLoader } from './components/SkeletonLoader';
-import { useDetailDrawer } from './hooks/useDetailDrawer';
+import { ConflictCallout } from './components/ConflictCallout'
+import { DetailHeader } from './components/DetailHeader'
+import { DetailMetaGrid } from './components/DetailMetaGrid'
+import { ErrorBanner } from './components/ErrorBanner'
+import { HistorySection } from './components/HistorySection'
+import { SkeletonLoader } from './components/SkeletonLoader'
+import { useDetailDrawer } from './hooks/useDetailDrawer'
 
 interface DetailDrawerProps {
-  integration: Integration;
-  onClose: () => void;
-  onOpenHistoryReview?: (eventId: string) => void;
-  onReviewFromSync?: (items: ReviewItem[], source: string) => void;
-  drawerError?: DrawerErrorState;
-  onSetDrawerError?: (err: DrawerErrorState) => void;
-  isLoading?: boolean;
+  integration: Integration
+  onClose: () => void
+  onOpenHistoryReview?: (eventId: string) => void
+  onReviewFromSync?: (items: ReviewItem[], source: string) => void
+  drawerError?: DrawerErrorState
+  onSetDrawerError?: (err: DrawerErrorState) => void
+  isLoading?: boolean
 }
 
 export function DetailDrawer({
@@ -34,7 +34,7 @@ export function DetailDrawer({
     integration,
     onReviewFromSync,
     onSetDrawerError,
-  });
+  })
 
   return (
     <>
@@ -48,7 +48,7 @@ export function DetailDrawer({
       <div
         className={cn(
           'fixed right-0 top-0 z-[201] w-[480px] h-screen bg-white border-l border-border shadow-lg',
-          'flex flex-col overflow-y-auto animate-v2-slidein'
+          'flex flex-col overflow-y-auto animate-v2-slidein',
         )}
       >
         {/* Top bar */}
@@ -85,7 +85,7 @@ export function DetailDrawer({
                     'text-[13px] font-semibold border-none transition-all min-w-[140px]',
                     isPending
                       ? 'bg-primary/70 text-white cursor-not-allowed'
-                      : 'bg-primary text-white cursor-pointer hover:bg-primary-hover shadow-[0_2px_8px_rgba(83,58,253,0.2)]'
+                      : 'bg-primary text-white cursor-pointer hover:bg-primary-hover shadow-[0_2px_8px_rgba(83,58,253,0.2)]',
                   )}
                 >
                   {isPending ? <MiniSpinner size={16} color="#ffffff" /> : <RefreshCw size={14} />}
@@ -93,14 +93,11 @@ export function DetailDrawer({
                 </button>
               </div>
 
-              <HistorySection
-                history={history}
-                onOpenHistoryReview={onOpenHistoryReview}
-              />
+              <HistorySection history={history} onOpenHistoryReview={onOpenHistoryReview} />
             </>
           )}
         </div>
       </div>
     </>
-  );
+  )
 }

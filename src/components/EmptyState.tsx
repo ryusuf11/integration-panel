@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 interface EmptyStateProps {
-  title: string;
-  description: string;
-  onAction?: () => void;
-  actionLabel?: string;
+  title: string
+  description: string
+  onAction?: () => void
+  actionLabel?: string
 }
 
 export function EmptyState({ title, description, onAction, actionLabel }: EmptyStateProps) {
@@ -21,5 +21,5 @@ export function EmptyState({ title, description, onAction, actionLabel }: EmptyS
         </CardContent>
       )}
     </Card>
-  );
+  )
 }

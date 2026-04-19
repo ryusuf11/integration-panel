@@ -1,40 +1,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* DS2 Core Palette */
-    --ds2-purple:         #0369a1;
-    --ds2-purple-hover:   #0284c7;
-    --ds2-purple-light:   rgba(3,105,161,0.06);
-    --ds2-purple-border:  #bae6fd;
-    --ds2-navy:           #0f172a;
-    --ds2-label:          #334155;
-    --ds2-body:           #64748b;
-    --ds2-muted:          #94a3b8;
-    --ds2-border:         #e2e8f0;
-    --ds2-border-hover:   #cbd5e1;
-    --ds2-bg:             #f8fafc;
-    --ds2-white:          #ffffff;
+    /* DS2 Core Palette (RGB Triplets for Tailwind opacity support) */
+    --ds2-purple:         3 105 161;   /* #0369a1 */
+    --ds2-purple-hover:   2 132 199;   /* #0284c7 */
+    --ds2-purple-light:   3 105 161;   /* Base for alpha usage */
+    --ds2-purple-border:  186 230 253; /* #bae6fd */
+    --ds2-navy:           15 23 42;    /* #0f172a */
+    --ds2-label:          51 65 85;    /* #334155 */
+    --ds2-body:           100 116 139; /* #64748b */
+    --ds2-muted:          148 163 184; /* #94a3b8 */
+    --ds2-border:         226 232 240; /* #e2e8f0 */
+    --ds2-border-hover:   203 213 225; /* #cbd5e1 */
+    --ds2-bg:             248 250 252; /* #f8fafc */
+    --ds2-white:          255 255 255; /* #ffffff */
 
     /* Status colors */
-    --ds2-success:        #16a34a;
-    --ds2-success-bg:     rgba(22,163,74,0.08);
-    --ds2-success-border: rgba(22,163,74,0.2);
-    --ds2-error:          #dc2626;
-    --ds2-error-bg:       rgba(220,38,38,0.06);
-    --ds2-error-border:   rgba(220,38,38,0.18);
-    --ds2-warning:        #d97706;
-    --ds2-warning-bg:     rgba(217,119,6,0.07);
-    --ds2-warning-border: rgba(217,119,6,0.2);
-    --ds2-syncing:        #0369a1;
-    --ds2-syncing-bg:     rgba(3,105,161,0.07);
-    --ds2-syncing-border: rgba(3,105,161,0.2);
+    --ds2-success:        22 163 74;   /* #16a34a */
+    --ds2-error:          220 38 38;   /* #dc2626 */
+    --ds2-warning:        217 119 6;    /* #d97706 */
+    --ds2-syncing:        3 105 161;   /* #0369a1 */
 
     /* Shadows */
     --ds2-shadow-xs: 0 1px 3px rgba(15,23,42,0.06);
@@ -48,34 +39,26 @@
     --ds2-r-lg:  14px;
     --ds2-r-xl:  18px;
 
-    /* Legacy Shadcn-compatible vars (keep for Shadcn component theming) */
-    --background:   #f8fafc;
-    --foreground:   #0f172a;
-    --primary:      #0369a1;
-    --primary-foreground: #ffffff;
-    --muted:        #94a3b8;
-    --muted-foreground: #64748b;
-    --border:       #e2e8f0;
-    --input:        #e2e8f0;
-    --ring:         #0369a1;
+    /* Legacy Shadcn-compatible vars */
+    --background:   248 250 252;
+    --foreground:   15 23 42;
+    --primary:      3 105 161;
+    --primary-foreground: 255 255 255;
+    --muted:        148 163 184;
+    --muted-foreground: 100 116 139;
+    --border:       226 232 240;
+    --input:        226 232 240;
+    --ring:         3 105 161;
     --radius:       0.5rem;
-    --card:         #ffffff;
-    --card-foreground: #0f172a;
-    --popover:      #ffffff;
-    --popover-foreground: #0f172a;
-    --secondary:    #f1f5f9;
-    --secondary-foreground: #0f172a;
-    --accent:       #f1f5f9;
-    --accent-foreground: #0f172a;
-    --destructive:  #dc2626;
-    --sidebar:      #f8fafc;
-    --sidebar-foreground: #0f172a;
-    --sidebar-primary: #0369a1;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #f1f5f9;
-    --sidebar-accent-foreground: #0f172a;
-    --sidebar-border: #e2e8f0;
-    --sidebar-ring: #0369a1;
+    --card:         255 255 255;
+    --card-foreground: 15 23 42;
+    --popover:      255 255 255;
+    --popover-foreground: 15 23 42;
+    --secondary:    241 245 249;
+    --secondary-foreground: 15 23 42;
+    --accent:       241 245 249;
+    --accent-foreground: 15 23 42;
+    --destructive:  220 38 38;
   }
 
   * {

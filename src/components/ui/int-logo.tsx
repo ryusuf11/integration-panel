@@ -1,5 +1,5 @@
-import { cn } from '@/lib/utils';
 import { T } from '@/lib/tokens';
+import { cn } from '@/lib/utils';
 
 const COLOR_MAP: Record<string, string> = {
   Salesforce: '#00A1E0',
@@ -21,14 +21,13 @@ export function IntLogo({ name, size = 36 }: IntLogoProps) {
   return (
     <div
       className={cn(
-        'flex items-center justify-center shrink-0 font-sans font-bold text-white rounded-[10px]'
+        'flex items-center justify-center shrink-0 font-sans font-bold text-white rounded-[10px] tracking-[-0.02em]'
       )}
-      style={{
-        width: size,
-        height: size,
+      style={{ // dynamic: brand colors are integration-specific
+        width: size, /* dynamic: component size prop */
+        height: size, /* dynamic: component size prop */
         background: bg, /* dynamic: per-integration brand color */
         fontSize: size * 0.31, /* dynamic: relative to size prop */
-        letterSpacing: '-0.02em',
       }}
     >
       {abbr}

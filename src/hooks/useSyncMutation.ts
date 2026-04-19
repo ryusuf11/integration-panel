@@ -6,7 +6,7 @@ export function useSyncMutation(integrationId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ mode }: { mode?: any } = {}) => fetchSync(integrationId, mode),
+    mutationFn: () => fetchSync(integrationId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['integrations'] });
     },

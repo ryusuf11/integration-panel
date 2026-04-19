@@ -1,17 +1,14 @@
-import { cn } from '@/lib/utils';
-import { REVIEWABLE_EVENT_IDS } from '@/lib/mockData';
-import type { HistoryEvent } from '@/api/types';
+import { cn } from '@/lib/utils'
+import { REVIEWABLE_EVENT_IDS } from '@/lib/mockData'
+import type { HistoryEvent } from '@/api/types'
 
 interface HistorySectionProps {
-  history: HistoryEvent[];
-  onOpenHistoryReview?: (eventId: string) => void;
+  history: HistoryEvent[]
+  onOpenHistoryReview?: (eventId: string) => void
 }
 
-export function HistorySection({
-  history,
-  onOpenHistoryReview,
-}: HistorySectionProps) {
-  if (history.length === 0) return null;
+export function HistorySection({ history, onOpenHistoryReview }: HistorySectionProps) {
+  if (history.length === 0) return null
 
   return (
     <section>
@@ -20,7 +17,7 @@ export function HistorySection({
       </div>
       <div className="flex flex-col gap-2">
         {history.map((evt) => {
-          const isViewable = REVIEWABLE_EVENT_IDS.has(evt.id);
+          const isViewable = REVIEWABLE_EVENT_IDS.has(evt.id)
           return (
             <button
               key={evt.id}
@@ -32,7 +29,7 @@ export function HistorySection({
                 'transition-all text-[13px]',
                 isViewable
                   ? 'cursor-pointer hover:border-border-hover hover:bg-white'
-                  : 'cursor-default'
+                  : 'cursor-default',
               )}
             >
               <div className="flex items-center gap-2">
@@ -44,13 +41,15 @@ export function HistorySection({
                   </div>
                 </div>
               </div>
-              {isViewable && <span className="text-[11px] font-medium text-primary shrink-0">View →</span>}
+              {isViewable && (
+                <span className="text-[11px] font-medium text-primary shrink-0">View →</span>
+              )}
             </button>
-          );
+          )
         })}
       </div>
     </section>
-  );
+  )
 }
 
 function StatusDot({ status }: { status: string }) {
@@ -59,10 +58,6 @@ function StatusDot({ status }: { status: string }) {
     conflict: 'bg-warning',
     error: 'bg-error',
     syncing: 'bg-syncing animate-v2-pulse',
-  };
-  return (
-    <span
-      className={cn('w-2 h-2 rounded-full shrink-0', colorMap[status] ?? 'bg-muted')}
-    />
-  );
+  }
+  return <span className={cn('w-2 h-2 rounded-full shrink-0', colorMap[status] ?? 'bg-muted')} />
 }

@@ -1,83 +1,117 @@
+import invariant from 'tiny-invariant'
+
 import {
   ALL_EVENTS,
   CONFLICTS_V2,
   HISTORY_V2,
   INTEGRATIONS_V2,
-  READONLY_EVENTS} from '../lib/mockData';
+  READONLY_EVENTS,
+} from '../lib/mockData'
 import type {
   AuditEvent,
   HistoryEvent,
   Integration,
   ReadonlyEvent,
   ReviewItem,
-  ReviewItemType,
-  SyncChange} from './types';
+} from './types'
+import {
+  SyncApiClientError,
+  SyncApiError,
+  SyncApiGatewayError,
+  SyncApiServerError,
+} from './errors'
+import { mapToReviewItem, parseSyncResponse } from './response'
+import type { SyncApprovalData } from './response'
 
-const delay = () => new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 300));
+const API_BASE_URL = import.meta.env.VITE_SYNC_API_URL
+const API_PATH = '/api/v1/data/sync'
+
+invariant(API_BASE_URL, 'VITE_SYNC_API_URL is required')
+
+// ============================================================================
+// Private Helpers
+// ============================================================================
+
+function delay(): Promise<void> {
+  const ms = 500 + Math.random() * 300
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+function buildApiUrl(integrationId: string): string {
+  const params = new URLSearchParams({ application_id: integrationId })
+  return `${API_BASE_URL}${API_PATH}?${params.toString()}`
+}
+
+// ============================================================================
+// API Client
+// ============================================================================
+
+async function requestSync(integrationId: string): Promise<SyncApprovalData> {
+  const url = buildApiUrl(integrationId)
+  const response = await fetch(url)
+
+  if (!response.ok) {
+    if (response.status === 502) {
+      throw new SyncApiGatewayError()
+    }
+    if (response.status >= 500) {
+      throw new SyncApiServerError('Internal server error', response.status)
+    }
+    if (response.status >= 400) {
+      throw new SyncApiClientError('Missing or invalid configuration', response.status)
+    }
+    throw new SyncApiError(
+      `Request failed: HTTP ${response.status}`,
+      response.status,
+      response.statusText
+    )
+  }
+
+  const json = await response.json()
+  const parsed = parseSyncResponse(json)
+
+  return parsed.data?.sync_approval ?? { changes: [] }
+}
+
+// ============================================================================
+// Public API
+// ============================================================================
 
 export async function getIntegrations(): Promise<Integration[]> {
-  await delay();
-  return INTEGRATIONS_V2;
+  await delay()
+  return INTEGRATIONS_V2
 }
 
 export async function getHistory(integrationId: string): Promise<HistoryEvent[]> {
-  await delay();
-  return HISTORY_V2[integrationId] || [];
+  await delay()
+  return HISTORY_V2[integrationId] ?? []
 }
 
 export async function fetchReadonlyEvent(eventId: string): Promise<ReadonlyEvent | null> {
-  await delay();
-  return READONLY_EVENTS[eventId] || null;
+  await delay()
+  return READONLY_EVENTS[eventId] ?? null
 }
 
 export async function getAuditLog(): Promise<AuditEvent[]> {
-  await delay();
-  return ALL_EVENTS;
+  await delay()
+  return ALL_EVENTS
 }
 
 export async function getConflicts(integrationId: string): Promise<ReviewItem[]> {
-  await delay();
-  return CONFLICTS_V2.filter(c => c.source.toLowerCase() === integrationId.toLowerCase());
+  await delay()
+  return CONFLICTS_V2.filter(
+    (c) => c.source.toLowerCase() === integrationId.toLowerCase()
+  )
 }
 
 export async function fetchSync(integrationId: string): Promise<ReviewItem[]> {
-  const url = `https://portier-takehometest.onrender.com/api/v1/data/sync?application_id=${encodeURIComponent(integrationId)}`;
+  const syncData = await requestSync(integrationId)
+  const source = syncData.application_name ?? integrationId
+  const changes = syncData.changes ?? []
 
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error(`Sync failed: HTTP ${response.status}`);
-  }
-
-  const json = await response.json();
-  if (json.code !== 'SUCCESS') {
-    throw new Error(`Sync failed: ${json.message || 'Unknown error'}`);
-  }
-
-  const applicationName = json.data?.sync_approval?.application_name || integrationId;
-  const changes: SyncChange[] = json.data?.sync_approval?.changes || [];
-
-  const items: ReviewItem[] = changes.map((change: SyncChange) => {
-    // Attempt to extract entity and field from field_name, e.g. "user.status" -> entity "user", field "status"
-    const parts = (change.field_name || '').split('.');
-    const entity = parts.length > 1 ? parts[0] : 'Record';
-    const field = parts.length > 1 ? parts.slice(1).join('.') : change.field_name;
-
-    const mappedType: ReviewItemType = 'update';
-
-    return {
-      id: change.id,
-      type: mappedType,
-      entity: entity.charAt(0).toUpperCase() + entity.slice(1),
-      recordName: entity,
-      field: field,
-      label: change.field_name,
-      currentValue: change.current_value === undefined || change.current_value === null ? '' : String(change.current_value),
-      newValue: change.new_value === undefined || change.new_value === null ? '' : String(change.new_value),
-      source: applicationName,
-      resolution: null,
-    } as ReviewItem;
-  });
-
-  return items;
+  return changes.map((change) => mapToReviewItem(change, source))
 }
+
+// Re-export error classes
+export { SyncApiError, SyncApiClientError, SyncApiServerError, SyncApiGatewayError } from './errors'
+export { isSyncApiError, getErrorMessage } from './errors'

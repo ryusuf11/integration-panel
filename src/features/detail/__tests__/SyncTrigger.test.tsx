@@ -28,7 +28,7 @@ describe('SyncTrigger', () => {
     
     fireEvent.click(button);
     
-    const syncingButton = await screen.findByRole('button', { name: /Syncing.../i });
+    const syncingButton = await screen.findByRole('button', { name: /Syncing…/i });
     expect(syncingButton).toBeDisabled();
     
     await waitFor(() => {

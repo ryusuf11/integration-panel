@@ -6,6 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import eslintConfigPrettier from 'eslint-config-prettier'
+import react from 'eslint-plugin-react'
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -13,6 +14,7 @@ export default defineConfig([
     files: ['**/*.{ts,tsx}'],
     plugins: {
       'simple-import-sort': simpleImportSort,
+      react,
     },
     extends: [
       js.configs.recommended,
@@ -25,9 +27,16 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    settings: {
+      react: {
+        version: '19.0',
+      },
+    },
     rules: {
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error',
+      'react/forbid-dom-props': ['warn', { forbid: ['style'] }],
+      'react/forbid-component-props': ['warn', { forbid: ['style'] }],
     },
   },
 ])
