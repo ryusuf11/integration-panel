@@ -61,6 +61,11 @@ export function useAppState({
     [navigateToReadonlyReview, showToast],
   );
 
+  const cancelReview = useCallback(() => {
+    setReviewItems([]);
+    navigateToDashboard();
+  }, [navigateToDashboard]);
+
   return {
     reviewItems,
     reviewSource,
@@ -68,5 +73,6 @@ export function useAppState({
     handleReviewFromSync,
     handleApplyReview,
     handleOpenHistoryReview,
+    cancelReview,
   };
 }
